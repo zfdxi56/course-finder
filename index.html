@@ -1,0 +1,1632 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#252827">
+  <meta name="description" content="課程拾光機：集中整理免費課程與政府補助培訓資訊的個人學習平台。">
+  <title>課程拾光機｜學習，不必只有一條路</title>
+  <style>
+    /* CSS:BASE-START */
+    :root {
+      color-scheme: dark;
+      --board: #252827;
+      --board-deep: #1d201f;
+      --board-soft: #303534;
+      --chalk: #f3ebd6;
+      --muted: #c1c0b5;
+      --yellow: #ead59a;
+      --mint: #a7d8cc;
+      --lilac: #d6bbe8;
+      --pink: #e3a6b4;
+      --blue: #adc8ea;
+      --line: rgba(243, 235, 214, .2);
+      --panel: rgba(255, 255, 255, .045);
+      --radius: 18px;
+      font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans TC", sans-serif;
+      background: var(--board);
+      color: var(--chalk);
+      scroll-behavior: smooth;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; background: var(--board); line-height: 1.65; }
+    button, input, select, textarea { font: inherit; }
+    button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+    button { color: inherit; }
+    a { color: var(--mint); }
+    img, svg { max-width: 100%; }
+    :focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+    .skip-link { position: absolute; left: 1rem; top: -5rem; z-index: 20; padding: .7rem 1rem; background: var(--yellow); color: var(--board-deep); border-radius: 8px; }
+    .skip-link:focus { top: 1rem; }
+    .shell { width: min(1180px, calc(100% - 2.5rem)); margin-inline: auto; }
+    .section { padding: 5rem 0; scroll-margin-top: 5.5rem; }
+    .section-heading { max-width: 700px; margin: 0 auto 2.4rem; text-align: center; }
+    .eyebrow { color: var(--mint); font-weight: 750; letter-spacing: .12em; font-size: .78rem; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { line-height: 1.25; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: .8rem; }
+    .muted, .fine-print { color: var(--muted); }
+    .fine-print { font-size: .88rem; }
+    .chalk-rule { border: 0; border-top: 1px dashed var(--line); margin: 1.5rem 0; }
+    .button { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: .5rem; border: 1px solid var(--line); border-radius: 999px; padding: .62rem 1.1rem; text-decoration: none; background: transparent; cursor: pointer; transition: background .18s ease, transform .18s ease, border-color .18s ease; }
+    .button:hover { background: rgba(243, 235, 214, .09); border-color: rgba(243, 235, 214, .5); }
+    .button:active { transform: translateY(1px); }
+    .button-primary { background: var(--yellow); border-color: var(--yellow); color: #252827; font-weight: 750; }
+    .button-primary:hover { background: #f2dfa9; }
+    .button-small { min-height: 36px; padding: .4rem .8rem; font-size: .9rem; }
+    .button-danger { color: var(--pink); border-color: rgba(227, 166, 180, .55); }
+    .icon-button { width: 44px; min-width: 44px; padding: .4rem; border-radius: 50%; }
+    .pill { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; padding: .18rem .62rem; font-size: .78rem; line-height: 1.6; color: var(--chalk); }
+    .pill-mint { color: var(--mint); border-color: rgba(167, 216, 204, .5); }
+    .pill-yellow { color: var(--yellow); border-color: rgba(234, 213, 154, .55); }
+    .pill-pink { color: var(--pink); border-color: rgba(227, 166, 180, .55); }
+    .pill-lilac { color: var(--lilac); border-color: rgba(214, 187, 232, .5); }
+    .panel { border: 1px solid var(--line); background: var(--panel); border-radius: var(--radius); }
+    .field { display: grid; gap: .38rem; }
+    .field label, .field-label { color: var(--chalk); font-size: .9rem; font-weight: 650; }
+    .field input, .field select, .field textarea, .search-input { width: 100%; color: var(--chalk); background: var(--board-deep); border: 1px solid rgba(243, 235, 214, .28); border-radius: 10px; padding: .72rem .8rem; }
+    .field textarea { min-height: 100px; resize: vertical; }
+    .field select option { background: var(--board-deep); }
+    .field small { color: var(--muted); }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .field-wide { grid-column: 1 / -1; }
+    .button-row { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+    .mt-small { margin-top: .7rem; }
+    .mt-medium { margin-top: 1rem; }
+    .mt-compact { margin-top: .65rem; }
+    .mb-medium { margin-bottom: 1rem; }
+    .center-note { margin: 1.2rem 0 0; text-align: center; }
+    .reminder-list { margin-top: .8rem; }
+    .calendar-note { margin: .8rem 0 0; }
+    .course-note { margin-top: .9rem; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    /* CSS:BASE-END */
+
+    /* CSS:NAV-START */
+    .site-header { position: sticky; top: 0; z-index: 10; background: rgba(29, 32, 31, .96); border-bottom: 1px solid var(--line); backdrop-filter: blur(12px); }
+    .nav-bar { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand { display: inline-flex; align-items: center; gap: .7rem; color: var(--chalk); text-decoration: none; font-weight: 800; letter-spacing: .02em; }
+    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; color: var(--board-deep); border-radius: 9px 13px 10px 12px; background: var(--mint); font-size: 1.15rem; transform: rotate(-4deg); }
+    .nav-links { display: flex; align-items: center; gap: 1.4rem; }
+    .nav-links a { color: var(--chalk); text-decoration: none; font-size: .92rem; }
+    .nav-links a:hover { color: var(--yellow); }
+    .nav-toggle { display: none; }
+    /* CSS:NAV-END */
+
+    /* CSS:HERO-START */
+    .hero { position: relative; overflow: hidden; padding: clamp(3.5rem, 8vw, 7rem) 0 4rem; }
+    .hero::before, .hero::after { position: absolute; content: ""; pointer-events: none; border: 1px dashed rgba(234, 213, 154, .2); border-radius: 48% 52% 43% 57%; }
+    .hero::before { width: 460px; height: 340px; right: -120px; top: 10px; transform: rotate(-17deg); }
+    .hero::after { width: 270px; height: 200px; right: 35px; top: 68px; border-color: rgba(167, 216, 204, .2); transform: rotate(12deg); }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(260px, .85fr); align-items: center; gap: 3rem; position: relative; z-index: 1; }
+    .hero h1 { font-size: clamp(2.8rem, 7vw, 5.5rem); letter-spacing: -.055em; margin: .8rem 0 1.2rem; max-width: 760px; }
+    .hero h1 span { color: var(--yellow); }
+    .hero-copy { max-width: 610px; color: #ded8c8; font-size: clamp(1rem, 1.6vw, 1.18rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin: 1.6rem 0; }
+    .search-wrap { position: relative; max-width: 570px; margin-top: 1.8rem; }
+    .search-input { padding: .95rem 1rem .95rem 3rem; border-radius: 14px; background: rgba(29, 32, 31, .82); }
+    .search-symbol { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--yellow); font-size: 1.15rem; }
+    .hero-art { min-height: 315px; display: grid; place-items: center; position: relative; }
+    .chalk-doodle { width: min(100%, 390px); filter: drop-shadow(0 10px 30px rgba(0,0,0,.2)); }
+    .hero-note { position: absolute; right: 0; bottom: 1rem; max-width: 190px; color: var(--mint); font-size: .9rem; transform: rotate(-5deg); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem; max-width: 650px; }
+    .stat { border-left: 2px solid var(--yellow); padding-left: .9rem; }
+    .stat strong { display: block; font-size: 1.45rem; color: var(--chalk); }
+    .stat span { color: var(--muted); font-size: .82rem; }
+    /* CSS:HERO-END */
+
+    /* CSS:ABOUT-START */
+    .about-section { background: var(--board-deep); }
+    .source-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+    .source-card { padding: 1rem; min-height: 112px; display: flex; flex-direction: column; justify-content: space-between; }
+    .source-card strong { line-height: 1.4; }
+    .source-meta { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: .6rem; color: var(--muted); font-size: .77rem; }
+    /* CSS:ABOUT-END */
+
+    /* CSS:SKILLS-START */
+    .category-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
+    .category-chip { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .8rem 1rem; border: 1px dashed var(--line); border-radius: 14px; color: var(--chalk); background: transparent; text-align: left; cursor: pointer; }
+    .category-chip:hover, .category-chip[aria-pressed="true"] { border-color: var(--mint); background: rgba(167, 216, 204, .08); }
+    .category-chip span:last-child { color: var(--muted); font-size: .8rem; }
+    /* CSS:SKILLS-END */
+
+    /* CSS:PROJECTS-START */
+    .projects-section { background: var(--board-deep); }
+    .demo-notice { display: flex; align-items: flex-start; gap: .8rem; padding: 1rem 1.1rem; margin-bottom: 1.2rem; border: 1px solid rgba(234, 213, 154, .45); border-radius: 14px; color: var(--yellow); background: rgba(234, 213, 154, .06); }
+    .demo-notice p { margin: 0; color: var(--chalk); }
+    .workspace { display: grid; grid-template-columns: 260px minmax(0, 1fr); align-items: start; gap: 1.2rem; }
+    .filter-panel { padding: 1.1rem; position: sticky; top: 88px; }
+    .filter-panel h3 { margin-bottom: .7rem; }
+    .filter-list { display: grid; gap: .85rem; max-height: 68vh; overflow-y: auto; padding-right: .25rem; }
+    .filter-list .field input, .filter-list .field select { padding: .58rem .65rem; font-size: .88rem; }
+    .filter-footer { display: grid; gap: .5rem; margin-top: 1rem; }
+    .results-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .8rem; margin-bottom: 1rem; }
+    .results-head h3 { margin: 0; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+    .toolbar select { min-height: 40px; color: var(--chalk); border: 1px solid var(--line); border-radius: 10px; padding: .4rem .6rem; background: var(--board); }
+    .view-switch { display: flex; gap: .25rem; padding: .22rem; border: 1px solid var(--line); border-radius: 999px; }
+    .view-switch button { min-height: 34px; padding: .25rem .7rem; border: 0; border-radius: 999px; background: transparent; cursor: pointer; font-size: .84rem; }
+    .view-switch button[aria-pressed="true"] { color: var(--board); background: var(--mint); font-weight: 750; }
+    .course-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .course-grid.list-view { grid-template-columns: 1fr; }
+    .course-card { overflow: hidden; padding: 1.15rem; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.035); }
+    .course-card h4 { margin: .75rem 0 .45rem; font-size: 1.15rem; }
+    .course-card p { margin-bottom: .8rem; color: var(--muted); font-size: .9rem; }
+    .card-top, .card-bottom { display: flex; justify-content: space-between; align-items: flex-start; gap: .5rem; }
+    .card-bottom { align-items: center; margin-top: 1rem; }
+    .card-tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+    .course-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem .8rem; margin-top: .9rem; color: var(--muted); font-size: .82rem; }
+    .course-facts span { overflow-wrap: anywhere; }
+    .empty-state { padding: 2.5rem 1rem; text-align: center; color: var(--muted); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; }
+    .course-table { width: 100%; min-width: 760px; border-collapse: collapse; }
+    .course-table th, .course-table td { padding: .8rem; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .course-table th { color: var(--yellow); font-size: .84rem; }
+    .course-table td { font-size: .9rem; }
+    .course-table tr:last-child td { border-bottom: 0; }
+    .calendar-panel { padding: 1rem; }
+    .calendar-heading { display: flex; justify-content: space-between; align-items: center; gap: .8rem; margin-bottom: 1rem; }
+    .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .3rem; }
+    .calendar-weekday, .calendar-day { min-height: 82px; padding: .4rem; border: 1px solid var(--line); border-radius: 9px; }
+    .calendar-weekday { min-height: auto; text-align: center; color: var(--yellow); font-size: .8rem; }
+    .calendar-day { background: rgba(255,255,255,.02); }
+    .calendar-day.is-outside { opacity: .4; }
+    .calendar-day strong { font-size: .82rem; }
+    .calendar-event { display: block; margin-top: .25rem; padding: .1rem .25rem; overflow: hidden; border-left: 2px solid var(--mint); color: var(--chalk); font-size: .7rem; text-overflow: ellipsis; white-space: nowrap; }
+    .compare-bar { position: sticky; bottom: 12px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem; padding: .8rem 1rem; margin-top: 1rem; background: #353a37; box-shadow: 0 8px 26px rgba(0,0,0,.3); }
+    /* CSS:PROJECTS-END */
+
+    /* CSS:CONTACT-START */
+    .contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .contact-card { padding: 1.3rem; }
+    .contact-card h3 { margin-bottom: .45rem; }
+    .contact-card .button { margin-top: .4rem; }
+    .faq-list { max-width: 820px; margin: 2rem auto 0; }
+    .faq-list details { padding: .9rem 0; border-bottom: 1px solid var(--line); }
+    .faq-list summary { cursor: pointer; font-weight: 700; }
+    .faq-list details p { margin: .6rem 0 0; color: var(--muted); }
+    .site-footer { padding: 2rem 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+    .site-footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem; }
+    /* CSS:CONTACT-END */
+
+    /* CSS:ADMIN-START */
+    .admin-tools { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1rem; }
+    .visually-hidden-file { position: absolute; width: 1px; height: 1px; clip: rect(0,0,0,0); overflow: hidden; }
+    .records-list { display: grid; gap: .65rem; }
+    .record-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .7rem; padding: .8rem; border: 1px solid var(--line); border-radius: 12px; }
+    .record-row p { margin: .15rem 0 0; color: var(--muted); font-size: .82rem; }
+    /* CSS:ADMIN-END */
+
+    /* CSS:DIALOGS-START */
+    dialog { width: min(720px, calc(100% - 1.5rem)); max-height: min(88vh, 900px); padding: 0; border: 1px solid rgba(243,235,214,.34); border-radius: 18px; color: var(--chalk); background: var(--board); box-shadow: 0 24px 80px rgba(0,0,0,.6); }
+    dialog::backdrop { background: rgba(10, 12, 11, .76); backdrop-filter: blur(3px); }
+    .dialog-inner { padding: 1.3rem; }
+    .dialog-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+    .dialog-head h2, .dialog-head h3 { margin: 0; }
+    .dialog-content { margin: 1rem 0; }
+    .detail-list { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: .45rem 1rem; }
+    .detail-list dt { color: var(--muted); }
+    .detail-list dd { margin: 0; overflow-wrap: anywhere; }
+    .toast { position: fixed; right: 1rem; bottom: 1rem; z-index: 30; max-width: min(420px, calc(100% - 2rem)); padding: .85rem 1rem; border: 1px solid var(--mint); border-radius: 12px; background: #303a36; color: var(--chalk); box-shadow: 0 8px 30px rgba(0,0,0,.35); }
+    .toast[hidden] { display: none; }
+    .toast-error { border-color: var(--pink); }
+    /* CSS:DIALOGS-END */
+
+    @media (max-width: 1023px) {
+      .source-grid, .category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .workspace { grid-template-columns: 235px minmax(0, 1fr); gap: .8rem; }
+    }
+    @media (max-width: 767px) {
+      .shell { width: min(100% - 1.4rem, 620px); }
+      .section { padding: 3.6rem 0; }
+      .nav-bar { min-height: 62px; }
+      .nav-toggle { display: inline-flex; }
+      .nav-links { display: none; position: absolute; top: 61px; left: 0; right: 0; padding: .7rem 1rem 1rem; flex-direction: column; align-items: stretch; gap: 0; background: var(--board-deep); border-bottom: 1px solid var(--line); }
+      .nav-links.is-open { display: flex; }
+      .nav-links a { padding: .75rem .4rem; }
+      .hero { padding: 3.5rem 0 2.8rem; }
+      .hero-grid { grid-template-columns: 1fr; gap: 1.1rem; }
+      .hero-art { min-height: 210px; }
+      .chalk-doodle { width: 245px; }
+      .hero-note { right: 1rem; bottom: -.4rem; }
+      .stats { gap: .45rem; }
+      .stat { padding-left: .55rem; }
+      .stat strong { font-size: 1.15rem; }
+      .stat span { font-size: .72rem; }
+      .source-grid, .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .workspace { grid-template-columns: 1fr; }
+      .filter-panel { position: static; }
+      .filter-list { grid-template-columns: repeat(2, minmax(0, 1fr)); max-height: none; }
+      .course-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .calendar-day { min-height: 64px; padding: .25rem; }
+      .calendar-event { font-size: .62rem; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field-wide { grid-column: auto; }
+    }
+    @media (max-width: 390px) {
+      .filter-list { grid-template-columns: 1fr; }
+      .source-grid, .category-grid { grid-template-columns: 1fr; }
+      .hero-actions .button { flex: 1 1 100%; }
+      .calendar-weekday { font-size: .68rem; padding-inline: .1rem; }
+      .calendar-day { min-height: 54px; }
+      .calendar-event { display: none; }
+      .detail-list { grid-template-columns: 1fr; gap: .1rem; }
+      .detail-list dd { margin-bottom: .55rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+  <!-- SECTION:NAV-START -->
+  <header class="site-header">
+    <div class="shell nav-bar">
+      <a class="brand" href="#home" aria-label="課程拾光機首頁">
+        <span class="brand-mark" aria-hidden="true">✦</span><span>課程拾光機</span>
+      </a>
+      <button class="button icon-button nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" data-action="toggle-nav" aria-label="開啟導覽選單">☰</button>
+      <nav class="nav-links" id="primary-navigation" aria-label="主要導覽">
+        <a href="#about">課程來源</a><a href="#skills">學習領域</a><a href="#projects">課程總覽</a><a href="#contact">我的學習中心</a>
+      </nav>
+    </div>
+  </header>
+  <!-- SECTION:NAV-END -->
+
+  <main id="main-content">
+    <!-- SECTION:HERO-START -->
+    <section class="hero" id="home" aria-labelledby="hero-heading">
+      <div class="shell hero-grid">
+        <div>
+          <span class="eyebrow">COURSES · IDEAS · YOUR NEXT STEP</span>
+          <h1 id="hero-heading">學習，<br><span>不必只有一條路。</span></h1>
+          <p class="hero-copy">探索免費課程、政府補助與專業培訓資源，為自己的未來多畫一種可能。</p>
+          <div class="hero-actions">
+            <button class="button button-primary" type="button" data-action="explore-all">探索全部課程 <span aria-hidden="true">↘</span></button>
+            <button class="button" type="button" data-action="explore-supported">免費與補助課程</button>
+          </div>
+          <div class="search-wrap">
+            <span class="search-symbol" aria-hidden="true">⌕</span>
+            <label class="sr-only" for="hero-search">搜尋課程、機構或技能</label>
+            <input class="search-input" id="hero-search" type="search" placeholder="搜尋課名、機構、技能關鍵字…" autocomplete="off">
+          </div>
+          <div class="stats" aria-label="已核准課程統計">
+            <div class="stat"><strong data-stat="approved">0</strong><span>已核准課程</span></div>
+            <div class="stat"><strong data-stat="supported">0</strong><span>免費與補助</span></div>
+            <div class="stat"><strong data-stat="sources">0</strong><span>已驗證來源</span></div>
+          </div>
+          <p class="fine-print mt-small">統計僅包含已核准且非示意的公開課程；目前尚未配置雲端資料或外部蒐集服務。</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg class="chalk-doodle" viewBox="0 0 390 315" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M66 207 194 83l128 124-128 67L66 207Z" stroke="#EAD59A" stroke-width="4" stroke-linejoin="round"/>
+            <path d="m93 208 101-96 101 96-101 52-101-52Z" stroke="#A7D8CC" stroke-width="3" stroke-linejoin="round"/>
+            <path d="m148 232 46-23 45 23M157 162l37 28 39-41M182 103l12-15 13 15" stroke="#F3EBD6" stroke-width="3" stroke-linecap="round"/>
+            <path d="M73 87c10-9 24-9 34 0l17 15-33 34-18-15c-10-9-10-24 0-34Zm33 0 16-16 34 34-16 16M254 267l35-35 22 22-35 35-22-22Z" stroke="#D6BBE8" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M312 74v23m-11-11h23M66 268v17m-9-8h18M336 157v14m-7-7h14" stroke="#E3A6B4" stroke-width="3" stroke-linecap="round"/>
+            <path d="M112 58c18-15 38-20 58-15M260 49c19 4 33 14 43 29" stroke="#ADC8EA" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 8"/>
+            <circle cx="194" cy="210" r="7" fill="#EAD59A"/><circle cx="135" cy="174" r="4" fill="#E3A6B4"/><circle cx="245" cy="179" r="4" fill="#A7D8CC"/>
+          </svg>
+          <span class="hero-note">一點一點，走出自己的學習路線。</span>
+        </div>
+      </div>
+    </section>
+    <!-- SECTION:HERO-END -->
+
+    <!-- SECTION:ABOUT-START -->
+    <section class="section about-section" id="about" aria-labelledby="about-heading">
+      <div class="shell">
+        <div class="section-heading">
+          <span class="eyebrow">ABOUT THE PLATFORM</span>
+          <h2 id="about-heading">少一點搜尋，多一點學習。</h2>
+          <p class="muted">集中彙整免費課程與政府補助培訓資訊，讓尋找課程不再耗費大量時間。來源清單是支援的類型，不代表已接通或完成驗證。</p>
+        </div>
+        <div class="source-grid" id="source-grid" aria-live="polite"></div>
+        <p class="fine-print center-note">未設定實際來源網址、擷取器或更新時間的來源會清楚標示為「尚未驗證」。</p>
+      </div>
+    </section>
+    <!-- SECTION:ABOUT-END -->
+
+    <!-- SECTION:SKILLS-START -->
+    <section class="section" id="skills" aria-labelledby="skills-heading">
+      <div class="shell">
+        <div class="section-heading">
+          <span class="eyebrow">FIND YOUR INTEREST</span>
+          <h2 id="skills-heading">探索學習領域</h2>
+          <p class="muted">選一個方向，看看目前收錄的課程；你也可以在課程總覽使用完整篩選。</p>
+        </div>
+        <div class="category-grid" id="category-grid"></div>
+      </div>
+    </section>
+    <!-- SECTION:SKILLS-END -->
+
+    <!-- SECTION:PROJECTS-START -->
+    <section class="section projects-section" id="projects" aria-labelledby="projects-heading">
+      <div class="shell">
+        <div class="section-heading">
+          <span class="eyebrow">COURSE LIBRARY</span>
+          <h2 id="projects-heading">課程總覽</h2>
+          <p class="muted">跨條件以 AND 組合；課程資格未確認時留在待確認，不會當作符合推薦。</p>
+        </div>
+        <div class="demo-notice" id="demo-notice" hidden>
+          <span aria-hidden="true">✳</span>
+          <p><strong>示意資料模式</strong><br>畫面中的課程為虛構操作範例，不是實際招生資訊、不計入統計，也沒有經過資格核驗。請勿依此報名。</p>
+        </div>
+        <div class="workspace">
+          <aside class="filter-panel panel" aria-labelledby="filter-heading">
+            <h3 id="filter-heading">找一堂適合的課</h3>
+            <div class="filter-list">
+              <div class="field"><label for="filter-category">學習領域</label><select id="filter-category"><option value="">全部領域</option></select></div>
+              <div class="field"><label for="filter-tag">技能標籤</label><input id="filter-tag" type="search" placeholder="輸入技能關鍵字"></div>
+              <div class="field"><label for="filter-fee">免費／補助類型</label><select id="filter-fee"><option value="">全部類型</option><option value="supported">免費或政府補助</option><option value="free">完全免費</option><option value="government_subsidized">政府補助</option><option value="unknown">尚未確認</option></select></div>
+              <div class="field"><label for="filter-mode">上課方式</label><select id="filter-mode"><option value="">全部方式</option><option value="onsite">實體</option><option value="live">線上直播</option><option value="recorded">線上錄播</option><option value="hybrid">混成</option><option value="unknown">未知</option></select></div>
+              <div class="field"><label for="filter-city">縣市</label><select id="filter-city"><option value="">全部縣市</option><option value="臺中市">臺中市</option><option value="其他">其他縣市</option><option value="線上">線上</option><option value="未知">未知</option></select></div>
+              <div class="field"><label for="filter-registration">報名狀態</label><select id="filter-registration"><option value="">全部狀態</option><option value="open">開放報名</option><option value="upcoming">尚未開放</option><option value="closing">即將截止</option><option value="closed">已截止</option><option value="rolling">隨時學習</option><option value="unknown">尚未公布</option></select></div>
+              <div class="field"><label for="filter-start">上課日期起</label><input id="filter-start" type="date"></div>
+              <div class="field"><label for="filter-end">上課日期迄</label><input id="filter-end" type="date"></div>
+              <div class="field"><label for="filter-level">難易程度</label><select id="filter-level"><option value="">全部程度</option><option value="beginner">入門</option><option value="basic">基礎</option><option value="advanced">進階</option><option value="unknown">尚未公布</option></select></div>
+              <div class="field"><label for="filter-time">平日／假日</label><select id="filter-time"><option value="">不限時段</option><option value="weekday">平日</option><option value="weekend">假日</option></select></div>
+              <div class="field"><label for="filter-source">開課機構</label><input id="filter-source" type="search" placeholder="機構或來源名稱"></div>
+              <div class="field"><label for="filter-eligibility">補助資格／身分限制</label><select id="filter-eligibility"><option value="">全部資格狀態</option><option value="eligible">已確認符合</option><option value="ineligible">不符合</option><option value="unknown">待確認</option></select></div>
+            </div>
+            <div class="filter-footer">
+              <button class="button button-small" type="button" data-action="clear-filters">清除篩選</button>
+              <label class="fine-print"><input type="checkbox" id="show-archived"> 顯示已截止及待確認資料</label>
+              <label class="fine-print"><input type="checkbox" id="show-hidden"> 顯示已隱藏課程</label>
+            </div>
+          </aside>
+          <div class="results-area">
+            <div class="results-head">
+              <h3><span id="result-count">0</span> 門課程</h3>
+              <div class="toolbar">
+                <label class="sr-only" for="sort-courses">排序方式</label>
+                <select id="sort-courses">
+                  <option value="deadline">報名即將截止</option><option value="newest">最新收錄</option><option value="interest">興趣分類</option><option value="fee">實付金額</option><option value="classdate">上課日期</option>
+                </select>
+                <div class="view-switch" role="group" aria-label="課程顯示模式">
+                  <button type="button" data-view="cards" aria-pressed="true">卡片</button><button type="button" data-view="list" aria-pressed="false">清單</button><button type="button" data-view="table" aria-pressed="false">表格</button><button type="button" data-view="calendar" aria-pressed="false">行事曆</button>
+                </div>
+              </div>
+            </div>
+            <div id="course-results" aria-live="polite"></div>
+            <div class="compare-bar panel" id="compare-bar" hidden>
+              <span>已選 <strong id="compare-count">0</strong> 門課（最多 3 門）</span>
+              <div class="button-row"><button class="button button-small" type="button" data-action="compare">比較課程</button><button class="button button-small" type="button" data-action="clear-compare">清除</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- SECTION:PROJECTS-END -->
+
+    <!-- SECTION:CONTACT-START -->
+    <section class="section" id="contact" aria-labelledby="contact-heading">
+      <div class="shell">
+        <div class="section-heading">
+          <span class="eyebrow">YOUR LEARNING SPACE</span>
+          <h2 id="contact-heading">我的學習中心</h2>
+          <p class="muted">收藏、標記學習進度，並以本機方式管理備份。狀態只是你的個人紀錄，不代表官方已完成報名。</p>
+        </div>
+        <div class="contact-grid">
+          <article class="contact-card panel">
+            <h3>個人學習紀錄</h3>
+            <p class="muted">快速查看收藏、已報名、已完成，以及目前的資料儲存狀態。</p>
+            <div class="button-row">
+              <span class="pill pill-mint" id="storage-status">正在檢查本機儲存…</span>
+              <span class="pill" id="personal-count">0 筆個人紀錄</span>
+            </div>
+            <div class="admin-tools">
+              <button class="button button-small button-primary" type="button" data-action="add-course">新增課程</button>
+              <button class="button button-small" type="button" data-action="manage">管理課程</button>
+            </div>
+          </article>
+          <article class="contact-card panel">
+            <h3>推薦課程／回報問題</h3>
+            <p class="muted">資料會留在此瀏覽器的本機待確認清單，不會寄出或自動公開。</p>
+            <div class="button-row">
+              <button class="button button-small" type="button" data-action="open-feedback" data-feedback="recommendation">推薦課程</button>
+              <button class="button button-small" type="button" data-action="open-feedback" data-feedback="issue">回報課程問題</button>
+            </div>
+          </article>
+          <article class="contact-card panel">
+            <h3>通知中心</h3>
+            <p class="muted">開啟網站時，為已收藏且尚未報名的課程檢查 7 日、1 日與當日截止提醒；關閉頁面後不會背景通知。</p>
+            <label class="field-label"><input type="checkbox" id="notification-setting"> 啟用網站內截止提醒</label>
+            <div id="reminder-list" class="records-list reminder-list"></div>
+            <label class="field mt-medium" for="weekday-start"><span>平日實體課程最早開始時間</span><select id="weekday-start"><option value="17:30">17:30（預設）</option><option value="18:00">18:00</option><option value="18:30">18:30</option></select></label>
+          </article>
+          <article class="contact-card panel">
+            <h3>備份與資料管理</h3>
+            <p class="muted">匯出完整 JSON 備份，或匯入 JSON／CSV 課程清單。匯入前會檢查欄位並顯示結果。</p>
+            <div class="admin-tools">
+              <button class="button button-small" type="button" data-action="backup">下載 JSON 備份</button>
+              <button class="button button-small" type="button" data-action="export-csv">匯出目前 CSV</button>
+              <label class="button button-small" for="import-file">匯入 JSON／CSV</label>
+              <input class="visually-hidden-file" id="import-file" type="file" accept=".json,.csv,application/json,text/csv">
+            </div>
+          </article>
+        </div>
+        <div class="faq-list" aria-label="常見問題">
+          <details><summary>免費課程與政府補助課程有什麼不同？</summary><p>完全免費代表課程本身無須付費；政府補助課程可能有自付額或先繳後核銷。請以官方公告及個人資格核定結果為準。</p></details>
+          <details><summary>網站會替我確認補助資格或代為報名嗎？</summary><p>不會。資格需依官方條件自行核對；網站不代辦報名，也不會把個人標記的「已報名」當成官方確認。</p></details>
+          <details><summary>課程資料或來源多久更新一次？</summary><p>目前未配置外部蒐集服務，因此不會自動更新；已驗證更新時間只有在實際接入來源後才會顯示。</p></details>
+          <details><summary>我的收藏和回報會公開嗎？</summary><p>不會由本機網站傳送。此版本沒有登入或雲端同步功能；本機資料只存在目前瀏覽器儲存空間，請在共用裝置上留意隱私。</p></details>
+          <details><summary>如何匯入或備份資料？</summary><p>在「備份與資料管理」下載 JSON 備份，或匯入符合課程欄位格式的 JSON／CSV。還原會先預覽數量並要求確認。</p></details>
+        </div>
+      </div>
+    </section>
+    <!-- SECTION:CONTACT-END -->
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell site-footer-inner"><span>課程拾光機 · 個人學習資訊整理工具</span><span>報名及資格判斷請以課程官方公告為準。</span></div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <dialog id="detail-dialog" aria-labelledby="detail-title"><div class="dialog-inner"><div class="dialog-head"><h2 id="detail-title">課程詳情</h2><button class="button icon-button" type="button" data-action="close-dialog" aria-label="關閉">×</button></div><div class="dialog-content" id="detail-content"></div></div></dialog>
+  <dialog id="compare-dialog" aria-labelledby="compare-title"><div class="dialog-inner"><div class="dialog-head"><h2 id="compare-title">課程比較</h2><button class="button icon-button" type="button" data-action="close-dialog" aria-label="關閉">×</button></div><div class="dialog-content" id="compare-content"></div></div></dialog>
+  <dialog id="course-dialog" aria-labelledby="course-dialog-title"><div class="dialog-inner"><div class="dialog-head"><h2 id="course-dialog-title">新增課程</h2><button class="button icon-button" type="button" data-action="close-dialog" aria-label="關閉">×</button></div><form id="course-form"><div id="course-form-fields"></div><div class="button-row mt-medium"><button class="button button-primary" type="submit">儲存課程</button><button class="button" type="button" data-action="close-dialog">取消</button></div></form></div></dialog>
+  <dialog id="manage-dialog" aria-labelledby="manage-title"><div class="dialog-inner"><div class="dialog-head"><h2 id="manage-title">管理課程</h2><button class="button icon-button" type="button" data-action="close-dialog" aria-label="關閉">×</button></div><div class="dialog-content"><div class="button-row mb-medium"><button class="button button-small" type="button" data-action="add-course">新增課程</button><button class="button button-small button-danger" type="button" data-action="clear-demo">移除全部示意資料</button></div><div class="records-list" id="manage-list"></div></div></div></dialog>
+  <dialog id="feedback-dialog" aria-labelledby="feedback-title"><div class="dialog-inner"><div class="dialog-head"><h2 id="feedback-title">推薦課程</h2><button class="button icon-button" type="button" data-action="close-dialog" aria-label="關閉">×</button></div><form id="feedback-form"><div id="feedback-fields"></div><div class="button-row mt-medium"><button class="button button-primary" type="submit">儲存至本機待確認</button><button class="button" type="button" data-action="close-dialog">取消</button></div></form></div></dialog>
+  <dialog id="import-dialog" aria-labelledby="import-title"><div class="dialog-inner"><div class="dialog-head"><h2 id="import-title">匯入預覽</h2><button class="button icon-button" type="button" data-action="close-dialog" aria-label="關閉">×</button></div><div id="import-preview" class="dialog-content"></div><div class="button-row"><button class="button button-primary" id="confirm-import" type="button">確認匯入</button><button class="button" type="button" data-action="close-dialog">取消</button></div></div></dialog>
+
+  <script>
+    /* JS:STORAGE-START */
+    (() => {
+      'use strict';
+
+      const DB_NAME = 'course-finder-local';
+      const DB_VERSION = 1;
+      const STORE_NAME = 'appState';
+      const STATE_KEY = 'main';
+      const CATEGORIES = [
+        'AI 人工智慧與生成式 AI', '數據分析與商業智慧', '程式開發與資訊科技', '數位辦公與自動化',
+        '語言與國際交流', '醫療與健康照護', '設計與影音創作', '財務與理財', '資訊安全',
+        '生活技能與興趣', '行銷與電子商務', '通識與自我成長'
+      ];
+      const SOURCE_TYPES = [
+        ['labor', '勞動部在職訓練網／產業人才投資方案'], ['industry', '台灣就業通／職業訓練資源'],
+        ['itri', '工研院產業學院'], ['cdri', '商業發展研究院'], ['government', '政府各部會'],
+        ['university', '大專院校推廣教育'], ['iii', '資策會'], ['sme', '中小企業網路大學校'],
+        ['mooc', '磨課師平台'], ['private', '民間教育訓練機構'], ['international', '國際線上學習平台'],
+        ['community', '社群、研討會及工作坊']
+      ];
+      const CATEGORY_COLORS = ['#ead59a', '#a7d8cc', '#adc8ea', '#d6bbe8', '#e3a6b4'];
+      const $ = (selector, root = document) => root.querySelector(selector);
+      const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+      const state = {
+        courses: [], userStates: {}, feedback: [], reminders: [], sources: [], categories: CATEGORIES.map((name, order) => ({ id: slug(name), name, order, color: CATEGORY_COLORS[order % CATEGORY_COLORS.length] })),
+        settings: { notificationEnabled: false, interestOrder: [], weekdayStart: '17:30' },
+        view: 'cards', filters: {}, sort: 'deadline', compareIds: [], calendarDate: new Date(), importDraft: null,
+        persistence: 'opening'
+      };
+      let db = null;
+      let toastTimer = 0;
+      let searchTimer = 0;
+
+      function slug(text) {
+        return text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'category';
+      }
+
+      function escapeHTML(value) {
+        return String(value == null ? '' : value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+      }
+
+      function safeUrl(value) {
+        try {
+          const parsed = new URL(String(value));
+          return parsed.protocol === 'http:' || parsed.protocol === 'https:' ? parsed.href : '';
+        } catch {
+          return '';
+        }
+      }
+
+      function makeId() {
+        return crypto.randomUUID ? crypto.randomUUID() : `course-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+      }
+
+      function showToast(message, isError = false) {
+        const toast = $('#toast');
+        toast.textContent = message;
+        toast.classList.toggle('toast-error', isError);
+        toast.hidden = false;
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => { toast.hidden = true; }, 4800);
+      }
+
+      function storageMessage(message) {
+        return state.persistence === 'unavailable' ? `${message}（僅暫存於本分頁，離開頁面後會遺失。）` : message;
+      }
+
+      function openDatabase() {
+        return new Promise((resolve, reject) => {
+          if (!('indexedDB' in window)) {
+            reject(new Error('此瀏覽器不支援 IndexedDB。'));
+            return;
+          }
+          const request = indexedDB.open(DB_NAME, DB_VERSION);
+          request.onupgradeneeded = () => {
+            const database = request.result;
+            if (!database.objectStoreNames.contains(STORE_NAME)) database.createObjectStore(STORE_NAME, { keyPath: 'key' });
+          };
+          request.onsuccess = () => resolve(request.result);
+          request.onerror = () => reject(request.error || new Error('無法開啟本機資料庫。'));
+          request.onblocked = () => reject(new Error('本機資料庫正在被其他分頁使用，請關閉重複分頁後重試。'));
+        });
+      }
+
+      function readPersistedState() {
+        return new Promise((resolve, reject) => {
+          const transaction = db.transaction(STORE_NAME, 'readonly');
+          const request = transaction.objectStore(STORE_NAME).get(STATE_KEY);
+          request.onsuccess = () => resolve(request.result ? request.result.value : null);
+          request.onerror = () => reject(request.error || new Error('讀取本機資料失敗。'));
+        });
+      }
+
+      function persistState() {
+        if (!db) {
+          return Promise.resolve(false);
+        }
+        return new Promise((resolve, reject) => {
+          const transaction = db.transaction(STORE_NAME, 'readwrite');
+          transaction.objectStore(STORE_NAME).put({ key: STATE_KEY, value: exportStateObject() });
+          transaction.oncomplete = () => resolve(true);
+          transaction.onerror = () => reject(transaction.error || new Error('儲存本機資料失敗。'));
+          transaction.onabort = () => reject(transaction.error || new Error('儲存交易已取消。'));
+        }).catch(error => {
+          showToast(`儲存失敗：${error.message}`, true);
+          throw error;
+        });
+      }
+
+      function handlePersistenceFailure() {
+        renderAll();
+        if ($('#manage-dialog').open) renderManagement();
+      }
+
+      function exportStateObject() {
+        return {
+          schemaVersion: 1, exportedAt: new Date().toISOString(),
+          courses: state.courses, userStates: state.userStates, feedback: state.feedback, reminders: state.reminders,
+          sources: state.sources, categories: state.categories, settings: state.settings
+        };
+      }
+
+      function normalizeCourse(raw) {
+        if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('課程資料必須是物件。');
+        const name = String(raw.name || '').trim();
+        if (!name) throw new Error('課程名稱不可空白。');
+        const link = String(raw.link || '').trim();
+        if (link && !safeUrl(link)) throw new Error(`「${name}」網址必須使用 HTTP 或 HTTPS。`);
+        const modeValues = ['onsite', 'live', 'recorded', 'hybrid', 'unknown'];
+        const feeValues = ['free', 'government_subsidized', 'unknown', 'paid'];
+        const levelValues = ['beginner', 'basic', 'advanced', 'unknown'];
+        const reviewValues = ['pending', 'approved', 'excluded', 'archived'];
+        const categoryName = String(raw.category || raw.categoryName || '').trim();
+        const category = state.categories.find(item => item.name === categoryName || item.id === raw.categoryId) || state.categories[11];
+        const sessions = Array.isArray(raw.sessions) ? raw.sessions.slice(0, 100).map(session => ({
+          start: validDate(session.start), end: validDate(session.end),
+          attendance: ['onsite_required', 'online', 'optional', 'unknown'].includes(session.attendance) ? session.attendance : 'unknown',
+          timeZone: String(session.timeZone || 'Asia/Taipei'),
+          city: session.city ? String(session.city) : null
+        })) : [];
+        const course = {
+          id: String(raw.id || makeId()), name, sourceId: String(raw.sourceId || 'manual'),
+          externalId: raw.externalId == null ? null : String(raw.externalId),
+          organizer: raw.organizer ? String(raw.organizer).trim() : null,
+          categoryId: category.id, category: category.name,
+          tags: Array.isArray(raw.tags) ? [...new Set(raw.tags.map(tag => String(tag).trim()).filter(Boolean))].slice(0, 30) : [],
+          description: raw.description ? String(raw.description).trim() : null,
+          mode: modeValues.includes(raw.mode) ? raw.mode : 'unknown',
+          location: raw.location && typeof raw.location === 'object' ? { city: raw.location.city ? String(raw.location.city) : null, address: raw.location.address ? String(raw.location.address) : null } : null,
+          sessions, scheduleText: raw.scheduleText ? String(raw.scheduleText) : null,
+          registrationStart: validDate(raw.registrationStart), registrationEnd: validDate(raw.registrationEnd),
+          registrationTimeZone: raw.registrationTimeZone || 'Asia/Taipei',
+          registrationPolicy: ['fixed', 'rolling', 'unknown'].includes(raw.registrationPolicy) ? raw.registrationPolicy : 'unknown',
+          feeType: feeValues.includes(raw.feeType) ? raw.feeType : 'unknown',
+          currency: raw.currency ? String(raw.currency).slice(0, 3).toUpperCase() : 'TWD',
+          originalFee: validAmount(raw.originalFee), subsidyPercent: validPercent(raw.subsidyPercent),
+          subsidyAmount: validAmount(raw.subsidyAmount), actualFee: validAmount(raw.actualFee),
+          upfrontFee: validAmount(raw.upfrontFee), feeNotes: raw.feeNotes ? String(raw.feeNotes) : null,
+          eligibility: {
+            registration: raw.eligibility && raw.eligibility.registration ? String(raw.eligibility.registration) : null,
+            subsidy: raw.eligibility && raw.eligibility.subsidy ? String(raw.eligibility.subsidy) : null,
+            match: raw.eligibility && ['eligible', 'ineligible', 'unknown'].includes(raw.eligibility.match) ? raw.eligibility.match : 'unknown',
+            reason: raw.eligibility && raw.eligibility.reason ? String(raw.eligibility.reason) : null
+          },
+          durationHours: validAmount(raw.durationHours), link: link ? safeUrl(link) : '',
+          teacher: raw.teacher ? String(raw.teacher) : null, syllabus: raw.syllabus ? String(raw.syllabus) : null,
+          level: levelValues.includes(raw.level) ? raw.level : 'unknown',
+          createdAt: validDate(raw.createdAt) || new Date().toISOString(),
+          updatedAt: validDate(raw.updatedAt) || new Date().toISOString(),
+          sourceCheckedAt: validDate(raw.sourceCheckedAt),
+          reviewStatus: reviewValues.includes(raw.reviewStatus) ? raw.reviewStatus : 'pending',
+          reviewReason: raw.reviewReason ? String(raw.reviewReason) : null,
+          deletedAt: validDate(raw.deletedAt), version: Math.max(1, Number.parseInt(raw.version, 10) || 1),
+          isDemo: Boolean(raw.isDemo)
+        };
+        if (course.reviewStatus === 'approved' && !course.isDemo && !course.link) course.reviewStatus = 'pending';
+        return course;
+      }
+
+      function validDate(value) {
+        if (!value) return null;
+        const date = new Date(value);
+        return Number.isNaN(date.getTime()) ? null : date.toISOString();
+      }
+
+      function taipeiISO(value) {
+        return value ? validDate(`${value}:00+08:00`) : null;
+      }
+
+      function taipeiDateTimeInput(value) {
+        if (!value) return '';
+        const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit',
+          hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+        }).formatToParts(new Date(value)).map(part => [part.type, part.value]));
+        return `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}`;
+      }
+
+      function validAmount(value) {
+        if (value === null || value === undefined || value === '') return null;
+        const number = Number(value);
+        return Number.isFinite(number) && number >= 0 ? number : null;
+      }
+
+      function validPercent(value) {
+        const number = validAmount(value);
+        return number !== null && number <= 100 ? number : null;
+      }
+
+      function evaluateEligibility(course) {
+        if (course.feeType === 'paid' || course.eligibility.match === 'ineligible') return { status: 'excluded', reason: '課程費用或已知身分條件不符合收錄規則。' };
+        if (!['free', 'government_subsidized'].includes(course.feeType) || course.eligibility.match !== 'eligible') {
+          return { status: 'pending', reason: '費用或個人資格尚未確認。' };
+        }
+        const requiredOnsite = course.mode === 'onsite' || course.mode === 'hybrid' || course.sessions.some(session => session.attendance === 'onsite_required');
+        if (course.mode === 'unknown' || (requiredOnsite && !course.sessions.length)) return { status: 'pending', reason: '上課方式或必要場次尚未確認。' };
+        if (requiredOnsite) {
+          const required = course.sessions.filter(session => session.attendance === 'onsite_required' || course.mode === 'onsite');
+          if (!required.length || required.some(session => !session.start || !session.end || !session.city)) return { status: 'pending', reason: '實體場次的日期、時間或地點尚未確認。' };
+          if (required.some(session => session.city !== '臺中市')) return { status: 'excluded', reason: '必須到場的場次不在臺中市。' };
+          const weekdayStart = state.settings.weekdayStart || '17:30';
+          const [cutHour, cutMinute] = weekdayStart.split(':').map(Number);
+          if (required.some(session => {
+            const start = new Date(session.start);
+            const day = start.getDay();
+            const minutes = start.getHours() * 60 + start.getMinutes();
+            return day !== 0 && day !== 6 && minutes < cutHour * 60 + cutMinute;
+          })) return { status: 'excluded', reason: '臺中實體場次包含平日下班時間前課程。' };
+        }
+        if (!course.link) return { status: 'pending', reason: '缺少可查證的官方課程網址。' };
+        return { status: 'eligible', reason: '已符合目前設定的基本收錄條件；仍應以官方公告為準。' };
+      }
+
+      function getRegistrationStatus(course) {
+        const now = Date.now();
+        if (course.registrationPolicy === 'rolling') return 'rolling';
+        if (!course.registrationStart && !course.registrationEnd) return 'unknown';
+        const start = course.registrationStart ? new Date(course.registrationStart).getTime() : null;
+        const end = course.registrationEnd ? new Date(course.registrationEnd).getTime() : null;
+        if (end !== null && end < now) return 'closed';
+        if (start !== null && start > now) return 'upcoming';
+        if (end !== null && end - now <= 7 * 86400000) return 'closing';
+        return 'open';
+      }
+
+      function getRegistrationLabel(status) {
+        return ({ open: '開放報名', upcoming: '尚未開放', closing: '即將截止', closed: '已截止', rolling: '隨時學習', unknown: '尚未公布' })[status] || '尚未公布';
+      }
+
+      function visibleCourses() {
+        const term = ($('#hero-search').value || '').trim().toLocaleLowerCase();
+        const filters = state.filters;
+        return state.courses.filter(course => {
+          if (course.deletedAt) return false;
+          const user = state.userStates[course.id] || {};
+          const status = getRegistrationStatus(course);
+          if (!course.isDemo && course.reviewStatus !== 'approved' && !$('#show-archived').checked) return false;
+          if (user.hidden && !$('#show-hidden').checked) return false;
+          if (!$('#show-archived').checked && status === 'closed' && !user.favorite && user.progress !== 'registered' && user.progress !== 'completed') return false;
+          if (term) {
+            const haystack = [course.name, course.organizer, course.description, course.category, course.tags.join(' '), course.syllabus, course.teacher].join(' ').toLocaleLowerCase();
+            if (!haystack.includes(term)) return false;
+          }
+          if (filters.category && course.categoryId !== filters.category) return false;
+          if (filters.tag && !course.tags.join(' ').toLocaleLowerCase().includes(filters.tag.toLocaleLowerCase())) return false;
+          if (filters.fee === 'supported' && !['free', 'government_subsidized'].includes(course.feeType)) return false;
+          if (filters.fee && filters.fee !== 'supported' && course.feeType !== filters.fee) return false;
+          if (filters.mode && course.mode !== filters.mode) return false;
+          if (filters.city) {
+            const city = course.location && course.location.city || course.sessions.find(session => session.city)?.city || '';
+            if (filters.city === '未知' ? Boolean(city) : filters.city === '其他' ? (!city || city === '臺中市') : filters.city === '線上' ? ['live', 'recorded'].includes(course.mode) : city !== filters.city) return false;
+          }
+          if (filters.registration && status !== filters.registration) return false;
+          if (filters.level && course.level !== filters.level) return false;
+          if (filters.time && !matchesTime(course, filters.time)) return false;
+          if (filters.source && !`${course.organizer || ''} ${course.sourceId}`.toLocaleLowerCase().includes(filters.source.toLocaleLowerCase())) return false;
+          if (filters.eligibility && course.eligibility.match !== filters.eligibility) return false;
+          if (filters.start || filters.end) {
+            const dates = course.sessions.map(session => [session.start, session.end]).filter(pair => pair[0] || pair[1]);
+            if (!dates.some(([start, end]) => {
+              const from = filters.start ? new Date(`${filters.start}T00:00:00`).getTime() : -Infinity;
+              const to = filters.end ? new Date(`${filters.end}T23:59:59`).getTime() : Infinity;
+              const sessionStart = start ? new Date(start).getTime() : -Infinity;
+              const sessionEnd = end ? new Date(end).getTime() : sessionStart;
+              return sessionStart <= to && sessionEnd >= from;
+            })) return false;
+          }
+          return true;
+        }).sort(sortComparator);
+      }
+
+      function matchesTime(course, type) {
+        if (!course.sessions.length || course.sessions.some(session => !session.start)) return false;
+        return course.sessions.some(session => {
+          const day = new Date(session.start).getDay();
+          return type === 'weekend' ? day === 0 || day === 6 : day > 0 && day < 6;
+        });
+      }
+
+      function sortComparator(a, b) {
+        const aUser = state.userStates[a.id] || {};
+        const bUser = state.userStates[b.id] || {};
+        if (state.sort === 'newest') return dateValue(b.createdAt) - dateValue(a.createdAt);
+        if (state.sort === 'fee') return (a.actualFee ?? Infinity) - (b.actualFee ?? Infinity);
+        if (state.sort === 'classdate') return dateValue(a.sessions[0]?.start) - dateValue(b.sessions[0]?.start);
+        if (state.sort === 'interest') {
+          const order = state.settings.interestOrder || [];
+          const ai = order.indexOf(a.categoryId), bi = order.indexOf(b.categoryId);
+          if (ai !== bi) return (ai < 0 ? Infinity : ai) - (bi < 0 ? Infinity : bi);
+          return Number(bUser.favorite) - Number(aUser.favorite);
+        }
+        const aStatus = getRegistrationStatus(a), bStatus = getRegistrationStatus(b);
+        const rank = { closing: 0, open: 1, upcoming: 2, unknown: 3, rolling: 4, closed: 5 };
+        const difference = rank[aStatus] - rank[bStatus];
+        if (difference) return difference;
+        const aEnd = dateValue(a.registrationEnd), bEnd = dateValue(b.registrationEnd);
+        return aEnd - bEnd || dateValue(a.createdAt) - dateValue(b.createdAt);
+      }
+
+      function dateValue(value) { return value ? new Date(value).getTime() : Infinity; }
+      function dateLabel(value) { return value ? new Intl.DateTimeFormat('zh-TW', { dateStyle: 'medium', timeZone: 'Asia/Taipei' }).format(new Date(value)) : '未公布'; }
+      function moneyLabel(course) {
+        if (course.feeType === 'free') return '完全免費';
+        if (course.feeType === 'government_subsidized') return course.actualFee === null ? '政府補助｜實付未公布' : `政府補助｜實付 ${course.currency} ${course.actualFee}`;
+        if (course.feeType === 'paid') return course.originalFee === null ? '付費課程' : `${course.currency} ${course.originalFee}`;
+        return '費用待確認';
+      }
+      function categoryName(course) { return state.categories.find(category => category.id === course.categoryId)?.name || course.category || '尚未分類'; }
+      function sourceLabel(course) { return course.organizer || (course.isDemo ? '示意機構（虛構）' : course.sourceId === 'manual' ? '手動新增' : course.sourceId); }
+
+      function renderStats() {
+        const approved = state.courses.filter(course => course.reviewStatus === 'approved' && !course.isDemo && !course.deletedAt);
+        $('[data-stat="approved"]').textContent = String(approved.length);
+        $('[data-stat="supported"]').textContent = String(approved.filter(course => ['free', 'government_subsidized'].includes(course.feeType)).length);
+        $('[data-stat="sources"]').textContent = String(state.sources.filter(source => source.verified && source.officialUrl).length);
+        $('#demo-notice').hidden = !state.courses.some(course => course.isDemo && !course.deletedAt);
+      }
+
+      function renderSources() {
+        $('#source-grid').innerHTML = SOURCE_TYPES.map(([id, name]) => {
+          const sources = state.sources.filter(source => source.type === id && !source.archivedAt);
+          const verified = sources.filter(source => source.verified && safeUrl(source.officialUrl));
+          const lastSuccess = verified.map(source => source.lastSuccessAt).filter(Boolean).sort().pop();
+          return `<article class="source-card panel"><strong>${escapeHTML(name)}</strong><div class="source-meta"><span>${sources.length ? `${sources.length} 個來源` : '尚未設定'}</span><span class="pill ${verified.length ? 'pill-mint' : ''}">${verified.length ? '已驗證' : '尚未驗證'}</span></div>${lastSuccess ? `<span class="fine-print">最後成功更新：${escapeHTML(dateLabel(lastSuccess))}</span>` : ''}</article>`;
+        }).join('');
+      }
+
+      function renderCategories() {
+        const select = $('#filter-category');
+        const current = select.value;
+        select.innerHTML = '<option value="">全部領域</option>' + state.categories.map(category => `<option value="${escapeHTML(category.id)}">${escapeHTML(category.name)}</option>`).join('');
+        if (state.categories.some(category => category.id === current)) select.value = current;
+        $('#category-grid').innerHTML = state.categories.map(category => {
+          const count = state.courses.filter(course => !course.deletedAt && course.categoryId === category.id).length;
+          return `<button class="category-chip" type="button" data-action="category-filter" data-category="${escapeHTML(category.id)}" aria-pressed="${state.filters.category === category.id}"><span>${escapeHTML(category.name)}</span><span>${count}</span></button>`;
+        }).join('');
+      }
+
+      function courseCard(course) {
+        const user = state.userStates[course.id] || {};
+        const reg = getRegistrationStatus(course);
+        const age = Date.now() - dateValue(course.createdAt);
+        const isNew = !course.isDemo && age >= 0 && age <= 7 * 86400000;
+        const tags = [course.isDemo ? '<span class="pill pill-yellow">模擬</span>' : '', isNew ? '<span class="pill pill-yellow">NEW</span>' : '', course.reviewStatus === 'pending' ? '<span class="pill pill-pink">待確認</span>' : '', `<span class="pill pill-mint">${escapeHTML(getRegistrationLabel(reg))}</span>`].filter(Boolean).join('');
+        const description = course.description || '課程簡介尚未公布。';
+        const classDate = course.sessions.length ? dateLabel(course.sessions[0].start) : '未公布';
+        return `<article class="course-card" data-course-card="${escapeHTML(course.id)}">
+          <div class="card-top"><div class="card-tags">${tags}</div><button class="button icon-button button-small" type="button" data-action="favorite" data-id="${escapeHTML(course.id)}" aria-pressed="${Boolean(user.favorite)}" aria-label="${user.favorite ? '取消收藏' : '收藏'}：${escapeHTML(course.name)}">${user.favorite ? '★' : '☆'}</button></div>
+          <h4>${escapeHTML(course.name)}</h4><p>${escapeHTML(description)}</p>
+          <div class="card-tags"><span class="pill pill-lilac">${escapeHTML(categoryName(course))}</span>${course.tags.slice(0, 3).map(tag => `<span class="pill">${escapeHTML(tag)}</span>`).join('')}</div>
+          <div class="course-facts"><span>機構｜${escapeHTML(sourceLabel(course))}</span><span>方式｜${escapeHTML(modeLabel(course.mode))}</span><span>費用｜${escapeHTML(moneyLabel(course))}</span><span>上課｜${escapeHTML(classDate)}</span><span>報名截止｜${escapeHTML(dateLabel(course.registrationEnd))}</span><span>資格｜${escapeHTML(course.eligibility.match === 'eligible' ? '已確認符合' : course.eligibility.match === 'ineligible' ? '不符合' : '待確認')}</span></div>
+          <div class="card-bottom"><span class="fine-print">${escapeHTML(course.reviewReason || (course.isDemo ? '純示意資料，請勿依此報名。' : '實際招生及資格請以官方公告為準。'))}</span><div class="button-row"><label class="fine-print"><input type="checkbox" data-action="compare-toggle" data-id="${escapeHTML(course.id)}" ${state.compareIds.includes(course.id) ? 'checked' : ''} aria-label="加入比較：${escapeHTML(course.name)}"> 比較</label><button class="button button-small" type="button" data-action="details" data-id="${escapeHTML(course.id)}">詳情</button></div></div>
+          <div class="button-row mt-compact"><label class="fine-print">個人狀態 <select data-action="progress" data-id="${escapeHTML(course.id)}" aria-label="個人學習狀態：${escapeHTML(course.name)}"><option value="none" ${!user.progress || user.progress === 'none' ? 'selected' : ''}>未標記</option><option value="registered" ${user.progress === 'registered' ? 'selected' : ''}>已報名</option><option value="completed" ${user.progress === 'completed' ? 'selected' : ''}>已完成</option></select></label><button class="button button-small" type="button" data-action="toggle-hidden" data-id="${escapeHTML(course.id)}">${user.hidden ? '取消隱藏' : '隱藏'}</button>${course.link && safeUrl(course.link) ? `<a class="button button-small" href="${escapeHTML(safeUrl(course.link))}" target="_blank" rel="noopener noreferrer">官方資訊 ↗</a>` : ''}<button class="button button-small" type="button" data-action="share" data-id="${escapeHTML(course.id)}">分享</button><button class="button button-small" type="button" data-action="ics" data-id="${escapeHTML(course.id)}">匯出 ICS</button></div>
+        </article>`;
+      }
+
+      function modeLabel(mode) { return ({ onsite: '實體', live: '線上直播', recorded: '線上錄播', hybrid: '混成', unknown: '尚未公布' })[mode] || '尚未公布'; }
+
+      function renderTable(courses) {
+        if (!courses.length) return emptyMarkup();
+        return `<div class="table-wrap"><table class="course-table"><thead><tr><th>課程</th><th>機構／領域</th><th>方式／費用</th><th>日期／截止</th><th>狀態</th><th>操作</th></tr></thead><tbody>${courses.map(course => `<tr><td><strong>${escapeHTML(course.name)}</strong>${course.isDemo ? ' <span class="pill pill-yellow">模擬</span>' : ''}<br>${escapeHTML(course.description || '簡介未公布')}</td><td>${escapeHTML(sourceLabel(course))}<br>${escapeHTML(categoryName(course))}</td><td>${escapeHTML(modeLabel(course.mode))}<br>${escapeHTML(moneyLabel(course))}</td><td>${escapeHTML(course.sessions.length ? dateLabel(course.sessions[0].start) : '未公布')}<br>截止 ${escapeHTML(dateLabel(course.registrationEnd))}</td><td>${escapeHTML(getRegistrationLabel(getRegistrationStatus(course)))}</td><td><button class="button button-small" type="button" data-action="details" data-id="${escapeHTML(course.id)}">詳情</button></td></tr>`).join('')}</tbody></table></div>`;
+      }
+
+      function emptyMarkup() {
+        return `<div class="empty-state panel"><p>目前沒有符合條件的課程。</p><p class="fine-print">你可以調整篩選、清除關鍵字，或新增課程資料。外部來源尚未連線，因此不會顯示未驗證的真實課程。</p><button class="button button-small" type="button" data-action="clear-filters">清除篩選</button></div>`;
+      }
+
+      function renderCalendar(courses) {
+        const year = state.calendarDate.getFullYear(), month = state.calendarDate.getMonth();
+        const firstDay = new Date(year, month, 1), startDay = firstDay.getDay();
+        const gridStart = new Date(year, month, 1 - startDay);
+        const title = new Intl.DateTimeFormat('zh-TW', { year: 'numeric', month: 'long' }).format(firstDay);
+        const days = Array.from({ length: 42 }, (_, index) => {
+          const day = new Date(gridStart);
+          day.setDate(gridStart.getDate() + index);
+          const events = [];
+          courses.forEach(course => {
+            const candidates = [
+              ...course.sessions.map(session => [session.start, '上課']),
+              [course.registrationStart, '報名開始'], [course.registrationEnd, '報名截止']
+            ];
+            candidates.forEach(([date, label]) => {
+              if (!date) return;
+              const eventDate = new Date(date);
+              if (eventDate.getFullYear() === day.getFullYear() && eventDate.getMonth() === day.getMonth() && eventDate.getDate() === day.getDate()) events.push(`${course.name}｜${label}`);
+            });
+          });
+          const outside = day.getMonth() !== month;
+          return `<div class="calendar-day ${outside ? 'is-outside' : ''}"><strong>${day.getDate()}</strong>${events.slice(0, 2).map(event => `<span class="calendar-event" title="${escapeHTML(event)}">${escapeHTML(event)}</span>`).join('')}${events.length > 2 ? `<span class="fine-print">+${events.length - 2}</span>` : ''}</div>`;
+        }).join('');
+        return `<div class="calendar-panel panel"><div class="calendar-heading"><button class="button button-small" type="button" data-action="calendar-prev" aria-label="上個月">←</button><h3>${escapeHTML(title)}</h3><button class="button button-small" type="button" data-action="calendar-next" aria-label="下個月">→</button></div><div class="calendar-grid">${['日','一','二','三','四','五','六'].map(day => `<div class="calendar-weekday">${day}</div>`).join('')}${days}</div><p class="fine-print calendar-note">行事曆標示報名開始、截止與上課事件；未知日期不會推測。</p></div>`;
+      }
+
+      function renderCourses() {
+        const courses = visibleCourses();
+        $('#result-count').textContent = String(courses.length);
+        const target = $('#course-results');
+        if (state.view === 'table') target.innerHTML = renderTable(courses);
+        else if (state.view === 'calendar') target.innerHTML = renderCalendar(courses);
+        else target.innerHTML = courses.length ? `<div class="course-grid ${state.view === 'list' ? 'list-view' : ''}">${courses.map(course => courseCard(course)).join('')}</div>` : emptyMarkup();
+        $('#compare-count').textContent = String(state.compareIds.length);
+        $('#compare-bar').hidden = state.compareIds.length === 0;
+        renderStats();
+        renderCategories();
+      }
+
+      function renderPersonal() {
+        const personal = Object.values(state.userStates).filter(value => value.favorite || (value.progress && value.progress !== 'none') || value.hidden);
+        $('#personal-count').textContent = `${personal.length} 筆個人紀錄`;
+        $('#notification-setting').checked = Boolean(state.settings.notificationEnabled);
+        $('#weekday-start').value = state.settings.weekdayStart || '17:30';
+        renderReminders();
+      }
+
+      function renderReminders() {
+        const target = $('#reminder-list');
+        if (!state.settings.notificationEnabled) {
+          target.innerHTML = '<p class="fine-print">網站內提醒目前關閉。</p>';
+          return;
+        }
+        const now = Date.now();
+        state.courses.forEach(course => {
+          const user = state.userStates[course.id] || {};
+          if (!user.favorite || user.progress === 'registered' || user.progress === 'completed' || user.hidden || !course.registrationEnd) return;
+          const end = new Date(course.registrationEnd).getTime();
+          const days = Math.ceil((end - now) / 86400000);
+          const offset = days === 0 ? 0 : days <= 1 && days > 0 ? 1 : days <= 7 && days > 1 ? 7 : null;
+          if (offset !== null && !course.isDemo) {
+            const key = `${course.id}:${course.registrationEnd}:${offset}`;
+            if (!state.reminders.some(reminder => reminder.key === key)) {
+              state.reminders.push({ key, courseId: course.id, deadlineKey: course.registrationEnd, offsetDays: offset, createdAt: new Date().toISOString(), readAt: null });
+              persistState().catch(handlePersistenceFailure);
+            }
+          }
+        });
+        const reminders = state.reminders.filter(reminder => !reminder.readAt).map(reminder => ({
+          reminder, course: state.courses.find(course => course.id === reminder.courseId)
+        })).filter(item => item.course && !item.course.deletedAt && item.reminder.deadlineKey === item.course.registrationEnd);
+        target.innerHTML = reminders.length ? reminders.map(({ reminder, course }) => `<div class="record-row"><div><strong>${escapeHTML(course.name)}</strong><p>${reminder.offsetDays === 0 ? '報名期限為今日' : `報名截止前 ${reminder.offsetDays} 天`} · ${escapeHTML(dateLabel(course.registrationEnd))}</p></div><div class="button-row"><span class="pill pill-yellow">網站提醒</span><button class="button button-small" type="button" data-action="reminder-read" data-key="${escapeHTML(reminder.key)}">標為已讀</button></div></div>`).join('') : '<p class="fine-print">目前沒有未讀的截止提醒。</p>';
+      }
+
+      function renderManagement() {
+        const records = state.courses.filter(course => !course.deletedAt);
+        $('#manage-list').innerHTML = records.length ? records.map(course => {
+          const eligibility = evaluateEligibility(course);
+          return `<div class="record-row"><div><strong>${escapeHTML(course.name)}</strong><p>${course.isDemo ? '示意資料' : '本機資料'} · ${escapeHTML(course.reviewStatus)} · 資格檢查：${escapeHTML(eligibility.status)}${course.reviewReason ? ` · ${escapeHTML(course.reviewReason)}` : ''}</p></div><div class="button-row"><button class="button button-small" type="button" data-action="edit-course" data-id="${escapeHTML(course.id)}">編輯</button><button class="button button-small" type="button" data-action="review-course" data-id="${escapeHTML(course.id)}">資格檢查</button><button class="button button-small button-danger" type="button" data-action="delete-course" data-id="${escapeHTML(course.id)}">封存</button></div></div>`;
+        }).join('') : '<p class="fine-print">目前沒有課程資料。</p>';
+      }
+
+      function renderAll() {
+        renderSources();
+        renderCategories();
+        renderCourses();
+        renderPersonal();
+      }
+    /* JS:STORAGE-END */
+
+    /* JS:UTILS-START */
+      function showDialog(dialog) {
+        if (!dialog.open) dialog.showModal();
+      }
+
+      function closeDialog(target) {
+        const dialog = target.closest('dialog');
+        if (dialog && dialog.open) dialog.close();
+      }
+
+      function courseDetail(course) {
+        const fields = [
+          ['課程名稱', course.name], ['開課機構／來源', sourceLabel(course)], ['學習領域與標籤', `${categoryName(course)}${course.tags.length ? ` · ${course.tags.join('、')}` : ''}`],
+          ['課程簡介', course.description], ['上課方式', modeLabel(course.mode)], ['地點', course.location ? [course.location.city, course.location.address].filter(Boolean).join(' ') : null],
+          ['上課日期／時間', course.sessions.length ? course.sessions.map(session => `${dateLabel(session.start)}${session.end ? ` – ${dateLabel(session.end)}` : ''}（${session.timeZone}）`).join('；') : course.scheduleText],
+          ['報名期間', `${dateLabel(course.registrationStart)} – ${dateLabel(course.registrationEnd)}`], ['費用類型', course.feeType === 'free' ? '完全免費' : course.feeType === 'government_subsidized' ? '政府補助' : course.feeType === 'paid' ? '付費' : '待確認'],
+          ['原始費用／補助', `${course.originalFee === null ? '未公布' : `${course.currency} ${course.originalFee}`} / ${course.subsidyPercent === null ? '補助比例未公布' : `${course.subsidyPercent}%`}`],
+          ['預估實付／先付', `${course.actualFee === null ? '實付未公布' : `${course.currency} ${course.actualFee}`} / ${course.upfrontFee === null ? '先付未公布' : `${course.currency} ${course.upfrontFee}`}`],
+          ['費用備註', course.feeNotes], ['報名資格', course.eligibility.registration], ['補助資格', course.eligibility.subsidy],
+          ['使用者資格判斷', course.eligibility.match === 'eligible' ? '已確認符合' : course.eligibility.match === 'ineligible' ? '不符合' : '待確認'],
+          ['時數／程度', `${course.durationHours === null ? '未公布' : `${course.durationHours} 小時`} / ${course.level}`],
+          ['課程講師', course.teacher], ['課程大綱', course.syllabus], ['官方課程網址', course.link], ['最後查證時間', course.sourceCheckedAt ? dateLabel(course.sourceCheckedAt) : '尚未驗證']
+        ];
+        return `<dl class="detail-list">${fields.map(([label, value]) => `<dt>${escapeHTML(label)}</dt><dd>${value ? (label === '官方課程網址' && safeUrl(value) ? `<a href="${escapeHTML(safeUrl(value))}" target="_blank" rel="noopener noreferrer">${escapeHTML(value)}</a>` : escapeHTML(value)) : '未公布'}</dd>`).join('')}</dl><hr class="chalk-rule"><p class="fine-print">${course.isDemo ? '此筆為虛構操作示意，不是實際課程。' : '報名、補助資格及最新異動請以官方公告為準。'}</p>`;
+      }
+
+      function makeCourseForm(course = null) {
+        const editing = Boolean(course);
+        $('#course-dialog-title').textContent = editing ? '編輯課程' : '新增課程';
+        const categoryOptions = state.categories.map(category => `<option value="${escapeHTML(category.name)}" ${course && category.id === course.categoryId ? 'selected' : ''}>${escapeHTML(category.name)}</option>`).join('');
+        const session = course && course.sessions[0] || {};
+        const dateInput = taipeiDateTimeInput;
+        $('#course-form-fields').innerHTML = `<input type="hidden" name="id" value="${escapeHTML(course?.id || '')}">
+          <div class="form-grid">
+            <div class="field"><label for="form-name">課程名稱 *</label><input id="form-name" name="name" required maxlength="160" value="${escapeHTML(course?.name || '')}"></div>
+            <div class="field"><label for="form-organizer">開課機構</label><input id="form-organizer" name="organizer" maxlength="120" value="${escapeHTML(course?.organizer || '')}"></div>
+            <div class="field"><label for="form-category">學習領域 *</label><select id="form-category" name="category" required>${categoryOptions}</select></div>
+            <div class="field"><label for="form-tags">技能標籤</label><input id="form-tags" name="tags" placeholder="以逗號分隔" value="${escapeHTML((course?.tags || []).join(', '))}"></div>
+            <div class="field field-wide"><label for="form-description">課程簡介</label><textarea id="form-description" name="description" maxlength="1500">${escapeHTML(course?.description || '')}</textarea></div>
+            <div class="field"><label for="form-mode">上課方式</label><select id="form-mode" name="mode">${optionList([['unknown','尚未公布'],['onsite','實體'],['live','線上直播'],['recorded','線上錄播'],['hybrid','混成']], course?.mode || 'unknown')}</select></div>
+            <div class="field"><label for="form-city">實體縣市</label><input id="form-city" name="city" placeholder="例如：臺中市" value="${escapeHTML(course?.location?.city || session.city || '')}"></div>
+            <div class="field"><label for="form-address">實體地址</label><input id="form-address" name="address" value="${escapeHTML(course?.location?.address || '')}"></div>
+            <div class="field"><label for="form-start">場次開始</label><input id="form-start" name="sessionStart" type="datetime-local" value="${escapeHTML(dateInput(session.start))}"></div>
+            <div class="field"><label for="form-end">場次結束</label><input id="form-end" name="sessionEnd" type="datetime-local" value="${escapeHTML(dateInput(session.end))}"></div>
+            <div class="field"><label for="form-registration-start">開始報名</label><input id="form-registration-start" name="registrationStart" type="datetime-local" value="${escapeHTML(dateInput(course?.registrationStart))}"></div>
+            <div class="field"><label for="form-deadline">報名截止</label><input id="form-deadline" name="registrationEnd" type="datetime-local" value="${escapeHTML(dateInput(course?.registrationEnd))}"></div>
+            <div class="field"><label for="form-fee-type">費用類型</label><select id="form-fee-type" name="feeType">${optionList([['unknown','尚未確認'],['free','完全免費'],['government_subsidized','政府補助'],['paid','付費']], course?.feeType || 'unknown')}</select></div>
+            <div class="field"><label for="form-currency">幣別</label><input id="form-currency" name="currency" maxlength="3" value="${escapeHTML(course?.currency || 'TWD')}"></div>
+            <div class="field"><label for="form-original-fee">原始費用</label><input id="form-original-fee" name="originalFee" type="number" min="0" step="any" value="${escapeHTML(course?.originalFee ?? '')}"></div>
+            <div class="field"><label for="form-actual-fee">預估實付</label><input id="form-actual-fee" name="actualFee" type="number" min="0" step="any" value="${escapeHTML(course?.actualFee ?? '')}"></div>
+            <div class="field"><label for="form-eligibility">個人資格狀態</label><select id="form-eligibility" name="eligibility">${optionList([['unknown','待確認'],['eligible','已確認符合'],['ineligible','不符合']], course?.eligibility.match || 'unknown')}</select></div>
+            <div class="field"><label for="form-level">難易程度</label><select id="form-level" name="level">${optionList([['unknown','尚未公布'],['beginner','入門'],['basic','基礎'],['advanced','進階']], course?.level || 'unknown')}</select></div>
+            <div class="field"><label for="form-duration">課程時數</label><input id="form-duration" name="durationHours" type="number" min="0" step="any" value="${escapeHTML(course?.durationHours ?? '')}"></div>
+            <div class="field field-wide"><label for="form-eligibility-notes">資格條件說明</label><textarea id="form-eligibility-notes" name="eligibilityNotes" maxlength="1000">${escapeHTML(course?.eligibility.registration || '')}</textarea></div>
+            <div class="field field-wide"><label for="form-subsidy-notes">補助條件說明</label><textarea id="form-subsidy-notes" name="subsidyNotes" maxlength="1000">${escapeHTML(course?.eligibility.subsidy || '')}</textarea></div>
+            <div class="field field-wide"><label for="form-link">官方課程網址（HTTP／HTTPS）</label><input id="form-link" name="link" type="url" placeholder="https://" value="${escapeHTML(course?.link || '')}"></div>
+          </div><p class="fine-print course-note">儲存後預設為待確認。只有實際核實的免費／政府補助、資格、場次及官方網址才可進入核准狀態；未配置自動蒐集。</p>`;
+      }
+
+      function optionList(options, current) {
+        return options.map(([value, label]) => `<option value="${escapeHTML(value)}" ${current === value ? 'selected' : ''}>${escapeHTML(label)}</option>`).join('');
+      }
+
+      function saveCourseFromForm(event) {
+        event.preventDefault();
+        const formData = new FormData(event.currentTarget);
+        const raw = Object.fromEntries(formData.entries());
+        const editing = Boolean(raw.id);
+        const old = editing ? state.courses.find(course => course.id === raw.id) : null;
+        const category = state.categories.find(item => item.name === raw.category) || state.categories[11];
+        const starts = taipeiISO(raw.sessionStart);
+        const ends = taipeiISO(raw.sessionEnd);
+        const requiredAttendance = ['onsite', 'hybrid'].includes(raw.mode) ? 'onsite_required' : raw.mode === 'live' || raw.mode === 'recorded' ? 'online' : 'unknown';
+        try {
+          const course = normalizeCourse({
+            ...(old || {}), id: raw.id || makeId(), name: raw.name, organizer: raw.organizer,
+            categoryId: category.id, category: category.name, tags: raw.tags.split(',').map(tag => tag.trim()).filter(Boolean),
+            description: raw.description, mode: raw.mode,
+            location: raw.city || raw.address ? { city: raw.city || null, address: raw.address || null } : null,
+            sessions: starts || ends ? [{ start: starts, end: ends, attendance: requiredAttendance, timeZone: 'Asia/Taipei', city: raw.city || null }] : [],
+            registrationStart: taipeiISO(raw.registrationStart),
+            registrationEnd: taipeiISO(raw.registrationEnd),
+            registrationPolicy: 'fixed', feeType: raw.feeType, currency: raw.currency || 'TWD',
+            originalFee: raw.originalFee, actualFee: raw.actualFee, durationHours: raw.durationHours,
+            eligibility: { registration: raw.eligibilityNotes, subsidy: raw.subsidyNotes, match: raw.eligibility, reason: null },
+            level: raw.level, link: raw.link, reviewStatus: 'pending', reviewReason: '手動新增或修改後須再次確認。',
+            createdAt: old?.createdAt || new Date().toISOString(), updatedAt: new Date().toISOString(),
+            version: old ? old.version + 1 : 1, isDemo: false, sourceId: 'manual'
+          });
+          const index = state.courses.findIndex(item => item.id === course.id);
+          if (index >= 0) state.courses[index] = course;
+          else state.courses.push(course);
+          persistState().then(() => {
+            closeDialog(event.submitter || event.currentTarget);
+            renderAll();
+            showToast(storageMessage('課程已加入，狀態為待確認。'));
+          }).catch(handlePersistenceFailure);
+        } catch (error) {
+          showToast(`無法儲存課程：${error.message}`, true);
+        }
+      }
+
+      function openFeedback(type) {
+        $('#feedback-title').textContent = type === 'recommendation' ? '推薦課程' : '回報課程問題';
+        $('#feedback-fields').innerHTML = type === 'recommendation' ? `<div class="form-grid">
+          <div class="field field-wide"><label for="feedback-url">課程官方網址 *</label><input id="feedback-url" name="url" type="url" required placeholder="https://"></div>
+          <div class="field"><label for="feedback-name">課程名稱</label><input id="feedback-name" name="name" maxlength="160"></div>
+          <div class="field"><label for="feedback-source">來源機構</label><input id="feedback-source" name="source" maxlength="120"></div>
+          <div class="field"><label for="feedback-category">建議分類</label><select id="feedback-category" name="category">${state.categories.map(category => `<option>${escapeHTML(category.name)}</option>`).join('')}</select></div>
+          <div class="field"><label for="feedback-fee">費用／補助資訊</label><input id="feedback-fee" name="fee" maxlength="300"></div>
+          <div class="field field-wide"><label for="feedback-note">推薦說明</label><textarea id="feedback-note" name="note" maxlength="1000"></textarea></div></div>` :
+          `<div class="form-grid"><div class="field"><label for="feedback-type">問題類型 *</label><select id="feedback-type" name="type" required>${optionList([['link','連結失效'],['date','報名／上課日期錯誤'],['fee','費用／補助錯誤'],['duplicate','重複課程'],['info','其他資訊錯誤'],['other','其他問題']], 'link')}</select></div><div class="field"><label for="feedback-course">關聯課程</label><select id="feedback-course" name="courseId"><option value="">未指定</option>${state.courses.filter(course => !course.deletedAt).map(course => `<option value="${escapeHTML(course.id)}">${escapeHTML(course.name)}</option>`).join('')}</select></div><div class="field field-wide"><label for="feedback-note">補充說明</label><textarea id="feedback-note" name="note" maxlength="1000"></textarea></div></div>`;
+        $('#feedback-form').dataset.type = type;
+        showDialog($('#feedback-dialog'));
+      }
+
+      function saveFeedback(event) {
+        event.preventDefault();
+        const type = event.currentTarget.dataset.type;
+        const data = Object.fromEntries(new FormData(event.currentTarget).entries());
+        if (type === 'recommendation' && !safeUrl(data.url)) {
+          showToast('請提供有效的 HTTP 或 HTTPS 網址。', true);
+          return;
+        }
+        state.feedback.push({ id: makeId(), type, ...data, createdAt: new Date().toISOString(), status: 'pending' });
+        persistState().then(() => {
+          closeDialog(event.currentTarget);
+          event.currentTarget.reset();
+          showToast(storageMessage('已加入待確認清單；尚未寄出或公開。'));
+        }).catch(handlePersistenceFailure);
+      }
+    /* JS:UTILS-END */
+
+    /* JS:ADMIN-START */
+      function softDeleteCourse(id) {
+        const course = state.courses.find(item => item.id === id);
+        if (!course) return;
+        if (!window.confirm(`封存「${course.name}」？個人收藏與報名紀錄會保留。`)) return;
+        course.deletedAt = new Date().toISOString();
+        course.reviewStatus = 'archived';
+        course.updatedAt = new Date().toISOString();
+        persistState().then(() => { renderAll(); renderManagement(); showToast(storageMessage('課程已封存，個人紀錄保留。')); }).catch(handlePersistenceFailure);
+      }
+
+      function reviewCourse(id) {
+        const course = state.courses.find(item => item.id === id);
+        if (!course) return;
+        const result = evaluateEligibility(course);
+        course.reviewReason = result.reason;
+        course.reviewStatus = result.status === 'eligible' ? 'approved' : result.status === 'excluded' ? 'excluded' : 'pending';
+        course.updatedAt = new Date().toISOString();
+        persistState().then(() => {
+          renderManagement();
+          renderAll();
+          showToast(result.status === 'eligible' ? '基本資格檢查通過。請仍以官方公告為準。' : `課程未核准：${result.reason}`, result.status !== 'eligible');
+        }).catch(handlePersistenceFailure);
+      }
+
+      function clearDemo() {
+        const demos = state.courses.filter(course => course.isDemo && !course.deletedAt);
+        if (!demos.length) { showToast('目前沒有示意資料。'); return; }
+        if (!window.confirm(`移除 ${demos.length} 筆示意資料？個人紀錄會保留。`)) return;
+        demos.forEach(course => {
+          course.deletedAt = new Date().toISOString();
+          course.reviewStatus = 'archived';
+        });
+        persistState().then(() => { renderAll(); renderManagement(); showToast(storageMessage('示意資料已封存。')); }).catch(handlePersistenceFailure);
+      }
+
+      function parseCsv(text) {
+        const rows = [];
+        let row = [], cell = '', quoted = false;
+        for (let index = 0; index < text.length; index += 1) {
+          const char = text[index];
+          if (quoted) {
+            if (char === '"' && text[index + 1] === '"') { cell += '"'; index += 1; }
+            else if (char === '"') quoted = false;
+            else cell += char;
+          } else if (char === '"' && cell === '') quoted = true;
+          else if (char === ',') { row.push(cell); cell = ''; }
+          else if (char === '\n') { row.push(cell.replace(/\r$/, '')); rows.push(row); row = []; cell = ''; }
+          else cell += char;
+        }
+        if (quoted) throw new Error('CSV 引號格式不完整。');
+        if (cell.length || row.length) { row.push(cell.replace(/\r$/, '')); rows.push(row); }
+        if (!rows.length) return [];
+        const headers = rows.shift().map(header => header.trim().replace(/^\uFEFF/, ''));
+        return rows.filter(values => values.some(value => value.trim())).map(values => Object.fromEntries(headers.map((header, index) => [header, values[index] || ''])));
+      }
+
+      function validateImportedRecord(raw, index) {
+        try {
+          const mapped = {
+            ...raw,
+            feeType: raw.feeType || (raw.fee === '完全免費' ? 'free' : raw.fee === '政府補助' ? 'government_subsidized' : 'unknown'),
+            category: raw.category || raw.categoryName,
+            tags: Array.isArray(raw.tags) ? raw.tags : String(raw.tags || '').split(/[、,]/).map(tag => tag.trim()).filter(Boolean),
+            registrationStart: raw.registrationStart || null,
+            registrationEnd: raw.registrationEnd || raw.deadline || null,
+            createdAt: raw.createdAt || new Date().toISOString(), updatedAt: new Date().toISOString(),
+            reviewStatus: 'pending', isDemo: false, sourceId: raw.sourceId || 'import'
+          };
+          const normalized = normalizeCourse(mapped);
+          if (!normalized.link) throw new Error('缺少官方課程網址，已列為無效匯入資料。');
+          return { course: normalized, error: null, index };
+        } catch (error) {
+          return { course: null, error: error.message, index };
+        }
+      }
+
+      async function handleImportFile(file) {
+        if (!file) return;
+        if (file.size > 10 * 1024 * 1024) { showToast('匯入檔案超過 10 MB 限制。', true); return; }
+        try {
+          const text = await file.text();
+          const records = file.name.toLowerCase().endsWith('.csv') ? parseCsv(text) : JSON.parse(text);
+          if (records && !Array.isArray(records) && records.schemaVersion === 1 && Array.isArray(records.courses) && records.userStates) {
+            state.importDraft = { type: 'backup', backup: normalizeBackup(records) };
+            const backup = state.importDraft.backup;
+            $('#import-preview').innerHTML = `<p>辨識到完整備份：<strong>${backup.courses.length}</strong> 門課程、${backup.categories.length} 個分類、${Object.keys(backup.userStates).length} 筆個人狀態。</p><p>目前資料：${state.courses.filter(course => !course.deletedAt).length} 門課程。</p><div class="field"><label for="backup-mode">還原方式</label><select id="backup-mode"><option value="merge">合併備份與目前資料</option><option value="overwrite">以備份覆蓋目前資料</option></select></div><p class="fine-print mt-small">合併時同 ID 的資料以備份內容為準；覆蓋會取代目前課程、收藏、設定與本機回報。請先下載目前備份。</p>`;
+            $('#confirm-import').disabled = false;
+            showDialog($('#import-dialog'));
+            return;
+          }
+          const array = Array.isArray(records) ? records : Array.isArray(records.courses) ? records.courses : null;
+          if (!array) throw new Error('JSON 須為課程陣列或包含 courses 陣列的備份。');
+          const results = array.map(validateImportedRecord);
+          const duplicates = new Set(state.courses.filter(course => !course.deletedAt).map(course => courseKey(course)));
+          const entries = results.map(result => {
+            if (!result.course) return result;
+            if (duplicates.has(courseKey(result.course))) return { ...result, course: null, error: '疑似重複課程，未匯入。' };
+            duplicates.add(courseKey(result.course));
+            return result;
+          });
+          state.importDraft = { type: 'courses', entries };
+          const accepted = entries.filter(result => result.course).length;
+          const errors = entries.filter(result => result.error);
+          $('#import-preview').innerHTML = `<p>檔案共 <strong>${array.length}</strong> 筆：<span class="pill pill-mint">${accepted} 筆可匯入（待確認）</span> <span class="pill pill-pink">${errors.length} 筆略過</span></p>${errors.length ? `<ul>${errors.slice(0, 20).map(item => `<li>第 ${item.index + 1} 筆：${escapeHTML(item.error)}</li>`).join('')}</ul>` : ''}<p class="fine-print">所有匯入課程都會以待確認狀態加入。含未知來源、無效網址或重複課程者不會自動核准。</p>`;
+          $('#confirm-import').disabled = accepted === 0;
+          showDialog($('#import-dialog'));
+        } catch (error) {
+          showToast(`匯入失敗：${error.message}`, true);
+        }
+        $('#import-file').value = '';
+      }
+
+      function normalizeBackup(raw) {
+        if (!Array.isArray(raw.categories) || !raw.categories.length || raw.categories.some(category => !category || typeof category.id !== 'string' || typeof category.name !== 'string')) {
+          throw new Error('備份中的分類資料格式無效。');
+        }
+        const categoryIds = new Set(raw.categories.map(category => category.id));
+        if (categoryIds.size !== raw.categories.length) throw new Error('備份包含重複的分類 ID。');
+        const originalCategories = state.categories;
+        const categories = raw.categories.map((category, order) => ({
+          id: category.id, name: category.name, order,
+          color: typeof category.color === 'string' ? category.color : CATEGORY_COLORS[order % CATEGORY_COLORS.length],
+          archivedAt: validDate(category.archivedAt)
+        }));
+        let courses;
+        try {
+          state.categories = categories;
+          courses = raw.courses.map((course, index) => {
+            try { return normalizeCourse(course); }
+            catch (error) { throw new Error(`備份第 ${index + 1} 門課程無效：${error.message}`); }
+          });
+        } finally {
+          state.categories = originalCategories;
+        }
+        const settings = raw.settings && typeof raw.settings === 'object' && !Array.isArray(raw.settings) ? { ...state.settings, ...raw.settings } : { ...state.settings };
+        if (!['17:30', '18:00', '18:30'].includes(settings.weekdayStart)) settings.weekdayStart = '17:30';
+        settings.notificationEnabled = Boolean(settings.notificationEnabled);
+        return {
+          courses,
+          categories,
+          userStates: raw.userStates && typeof raw.userStates === 'object' && !Array.isArray(raw.userStates) ? raw.userStates : {},
+          feedback: Array.isArray(raw.feedback) ? raw.feedback : [],
+          reminders: Array.isArray(raw.reminders) ? raw.reminders.filter(item => item && typeof item.key === 'string' && typeof item.courseId === 'string') : [],
+          sources: Array.isArray(raw.sources) ? raw.sources : [],
+          settings
+        };
+      }
+
+      function courseKey(course) {
+        const url = course.link ? safeUrl(course.link).replace(/[?#].*$/, '').replace(/\/$/, '').toLowerCase() : '';
+        return `${url}|${course.name.trim().toLocaleLowerCase()}|${(course.organizer || '').trim().toLocaleLowerCase()}`;
+      }
+
+      function confirmImport() {
+        if (!state.importDraft) return;
+        if (state.importDraft.type === 'backup') {
+          const backup = state.importDraft.backup;
+          const mode = $('#backup-mode').value;
+          if (mode === 'overwrite' && !window.confirm('確定以備份覆蓋目前所有課程、個人紀錄、設定與回報？建議先下載現況備份。')) return;
+          if (mode === 'overwrite') {
+            state.courses = backup.courses;
+            state.userStates = backup.userStates;
+            state.feedback = backup.feedback;
+            state.reminders = backup.reminders;
+            state.categories = backup.categories;
+            state.sources = backup.sources;
+            state.settings = backup.settings;
+          } else {
+            state.courses = mergeById(state.courses, backup.courses);
+            state.userStates = { ...state.userStates, ...backup.userStates };
+            state.feedback = mergeById(state.feedback, backup.feedback);
+            state.reminders = mergeById(state.reminders, backup.reminders, 'key');
+            state.categories = mergeById(state.categories, backup.categories);
+            state.sources = mergeById(state.sources, backup.sources);
+            state.settings = { ...state.settings, ...backup.settings };
+          }
+          persistState().then(() => {
+            state.importDraft = null;
+            closeDialog($('#confirm-import'));
+            renderAll();
+            showToast(storageMessage(`已${mode === 'overwrite' ? '還原並覆蓋' : '合併'}備份資料。`));
+          }).catch(handlePersistenceFailure);
+          return;
+        }
+        const records = state.importDraft.entries.filter(result => result.course).map(result => result.course);
+        if (!records.length) return;
+        state.courses.push(...records);
+        persistState().then(() => {
+          state.importDraft = null;
+          closeDialog($('#confirm-import'));
+          renderAll();
+          showToast(storageMessage(`已匯入 ${records.length} 筆待確認課程。`));
+        }).catch(handlePersistenceFailure);
+      }
+
+      function mergeById(current, incoming, key = 'id') {
+        const merged = new Map(current.map(item => [item[key], item]));
+        incoming.forEach(item => merged.set(item[key], item));
+        return Array.from(merged.values());
+      }
+
+      function exportBackup() {
+        downloadFile(`course-finder-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(exportStateObject(), null, 2), 'application/json;charset=utf-8');
+      }
+
+      function csvSafe(value) {
+        const text = String(value == null ? '' : value);
+        const protectedText = /^[\s]*[=+\-@]/.test(text) ? `'${text}` : text;
+        return `"${protectedText.replace(/"/g, '""')}"`;
+      }
+
+      function exportCsv() {
+        const courses = visibleCourses();
+        if (!courses.length) { showToast('目前沒有可匯出的課程。', true); return; }
+        const headers = ['name', 'organizer', 'category', 'tags', 'description', 'mode', 'feeType', 'actualFee', 'registrationEnd', 'link', 'reviewStatus'];
+        const rows = courses.map(course => [course.name, sourceLabel(course), categoryName(course), course.tags.join('、'), course.description, course.mode, course.feeType, course.actualFee, course.registrationEnd, course.link, course.reviewStatus]);
+        const csv = '\uFEFF' + [headers, ...rows].map(row => row.map(csvSafe).join(',')).join('\r\n');
+        downloadFile(`courses-${new Date().toISOString().slice(0, 10)}.csv`, csv, 'text/csv;charset=utf-8');
+      }
+
+      function downloadFile(name, content, type) {
+        const blob = new Blob([content], { type });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url; link.download = name; link.hidden = true;
+        document.body.append(link); link.click(); link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+    /* JS:ADMIN-END */
+
+    /* JS:PROJECTS-START */
+      function toggleFavorite(id) {
+        const current = state.userStates[id] || {};
+        state.userStates[id] = { ...current, favorite: !current.favorite, updatedAt: new Date().toISOString() };
+        persistState().then(() => { renderCourses(); renderPersonal(); }).catch(handlePersistenceFailure);
+      }
+
+      function toggleHidden(id) {
+        const current = state.userStates[id] || {};
+        state.userStates[id] = { ...current, hidden: !current.hidden, updatedAt: new Date().toISOString() };
+        persistState().then(() => { renderCourses(); renderPersonal(); }).catch(handlePersistenceFailure);
+      }
+
+      function setProgress(id, progress) {
+        const current = state.userStates[id] || {};
+        state.userStates[id] = { ...current, progress, updatedAt: new Date().toISOString() };
+        persistState().then(() => {
+          renderCourses();
+          renderPersonal();
+          if (progress === 'registered') {
+            const result = detectConflicts(id);
+            if (result.conflicts.length) showToast(`已標記為已報名，但與 ${result.conflicts.join('、')} 的已報名場次時間重疊。`);
+            else if (result.unknown) showToast('已標記為已報名；部分場次沒有完整時間，無法判斷是否衝突。');
+          }
+        }).catch(handlePersistenceFailure);
+      }
+
+      function detectConflicts(courseId) {
+        const course = state.courses.find(item => item.id === courseId);
+        const courseSessions = course ? course.sessions.filter(session => session.start && session.end).map(session => [new Date(session.start).getTime(), new Date(session.end).getTime()]) : [];
+        const registered = state.courses.filter(item => item.id !== courseId && state.userStates[item.id]?.progress === 'registered' && !item.deletedAt);
+        const conflicts = [];
+        let unknown = !course || courseSessions.length === 0;
+        registered.forEach(other => {
+          const otherSessions = other.sessions.filter(session => session.start && session.end).map(session => [new Date(session.start).getTime(), new Date(session.end).getTime()]);
+          if (!otherSessions.length) unknown = true;
+          if (courseSessions.some(([startA, endA]) => otherSessions.some(([startB, endB]) => startA < endB && startB < endA))) conflicts.push(other.name);
+        });
+        return { conflicts, unknown };
+      }
+
+      function markReminderRead(key) {
+        const reminder = state.reminders.find(item => item.key === key);
+        if (!reminder) return;
+        reminder.readAt = new Date().toISOString();
+        persistState().then(renderPersonal).catch(handlePersistenceFailure);
+      }
+
+      function toggleCompare(id, checked) {
+        if (checked && !state.compareIds.includes(id)) {
+          if (state.compareIds.length >= 3) {
+            showToast('比較最多選擇 3 門課程。', true);
+            renderCourses();
+            return;
+          }
+          state.compareIds.push(id);
+        } else state.compareIds = state.compareIds.filter(item => item !== id);
+        renderCourses();
+      }
+
+      function showCompare() {
+        const courses = state.compareIds.map(id => state.courses.find(course => course.id === id)).filter(Boolean);
+        if (courses.length < 2) { showToast('請至少選擇 2 門課程比較。', true); return; }
+        const rows = [
+          ['費用', course => moneyLabel(course)], ['補助資格', course => course.eligibility.subsidy || '未公布'],
+          ['報名資格', course => course.eligibility.registration || '未公布'], ['時間', course => course.sessions.map(session => `${dateLabel(session.start)} – ${dateLabel(session.end)}`).join('、') || '未公布'],
+          ['地點', course => course.location?.city || course.sessions.map(session => session.city).filter(Boolean).join('、') || (['live', 'recorded'].includes(course.mode) ? '線上' : '未公布')],
+          ['時數', course => course.durationHours === null ? '未公布' : `${course.durationHours} 小時`], ['大綱', course => course.syllabus || '未公布']
+        ];
+        $('#compare-content').innerHTML = `<div class="table-wrap"><table class="course-table"><thead><tr><th>比較項目</th>${courses.map(course => `<th>${escapeHTML(course.name)}${course.isDemo ? '<br><span class="pill pill-yellow">模擬</span>' : ''}</th>`).join('')}</tr></thead><tbody>${rows.map(([label, get]) => `<tr><th>${escapeHTML(label)}</th>${courses.map(course => `<td>${escapeHTML(get(course))}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="fine-print">僅呈現資料差異，不依時數或費用自動判斷課程優劣。</p>`;
+        showDialog($('#compare-dialog'));
+      }
+
+      async function shareCourse(id) {
+        const course = state.courses.find(item => item.id === id);
+        if (!course) return;
+        const text = `${course.name}\n${course.description || '課程資訊尚未公布。'}\n${course.link || '官方網址尚未提供。'}`;
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+            showToast('課程摘要已複製，不含個人資料。');
+          } else {
+            window.prompt('請手動複製以下課程摘要（不含個人資料）：', text);
+          }
+        } catch {
+          window.prompt('無法使用剪貼簿，請手動複製以下課程摘要：', text);
+        }
+      }
+
+      function icsEscape(value) {
+        return String(value || '').replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
+      }
+
+      function formatIcsDate(value) {
+        const date = new Date(value);
+        return date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+      }
+
+      function exportIcs(id) {
+        const course = state.courses.find(item => item.id === id);
+        if (!course) return;
+        const events = [];
+        if (course.registrationEnd) {
+          const deadline = new Date(course.registrationEnd);
+          events.push({
+            uid: `${course.id}-deadline@course-finder.local`,
+            start: new Date(deadline.getTime() - 30 * 60000).toISOString(),
+            end: deadline.toISOString(),
+            title: `報名截止：${course.name}`,
+            description: `課程報名截止提醒。官方資訊：${course.link || '未公布'}`
+          });
+        }
+        course.sessions.forEach((session, index) => {
+          if (session.start && session.end) events.push({
+            uid: `${course.id}-session-${index + 1}@course-finder.local`,
+            start: session.start, end: session.end,
+            title: `課程：${course.name}`,
+            description: `${course.organizer || '開課機構未公布'}｜${course.link || '官方資訊未公布'}`
+          });
+        });
+        if (!events.length) { showToast('沒有已知的報名截止或完整上課場次日期，無法產生行事曆檔。', true); return; }
+        const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Course Finder//Learning Calendar//ZH-TW', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
+        events.forEach(event => {
+          lines.push('BEGIN:VEVENT', `UID:${event.uid}`, `DTSTAMP:${formatIcsDate(new Date().toISOString())}`, `DTSTART:${formatIcsDate(event.start)}`, `DTEND:${formatIcsDate(event.end)}`, `SUMMARY:${icsEscape(event.title)}`, `DESCRIPTION:${icsEscape(event.description)}`);
+          if (event.title.startsWith('報名截止：')) lines.push('BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', `DESCRIPTION:${icsEscape(event.title)}`, 'END:VALARM');
+          lines.push('END:VEVENT');
+        });
+        lines.push('END:VCALENDAR');
+        downloadFile(`${course.id}.ics`, lines.join('\r\n'), 'text/calendar;charset=utf-8');
+      }
+
+      function updateFilters() {
+        state.filters = {
+          category: $('#filter-category').value, tag: $('#filter-tag').value.trim(), fee: $('#filter-fee').value,
+          mode: $('#filter-mode').value, city: $('#filter-city').value, registration: $('#filter-registration').value,
+          start: $('#filter-start').value, end: $('#filter-end').value, level: $('#filter-level').value,
+          time: $('#filter-time').value, source: $('#filter-source').value.trim(), eligibility: $('#filter-eligibility').value
+        };
+        renderCourses();
+      }
+
+      function clearFilters() {
+        ['filter-category','filter-tag','filter-fee','filter-mode','filter-city','filter-registration','filter-start','filter-end','filter-level','filter-time','filter-source','filter-eligibility'].forEach(id => {
+          const field = $(`#${id}`);
+          field.value = '';
+        });
+        $('#hero-search').value = '';
+        state.filters = {};
+        renderCourses();
+      }
+
+      function explore(kind) {
+        if (kind === 'all') clearFilters();
+        else {
+          clearFilters();
+          $('#filter-fee').value = 'supported';
+          state.filters.fee = 'supported';
+          renderCourses();
+        }
+        $('#projects').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        $('#hero-search').focus({ preventScroll: true });
+        if (kind === 'supported') showToast('已套用免費或政府補助篩選。');
+      }
+    /* JS:PROJECTS-END */
+
+    /* JS:INIT-START */
+      function seedDemoCourses() {
+        if (state.courses.some(course => course.isDemo)) return;
+        const now = new Date();
+        const nextSaturday = new Date(now);
+        nextSaturday.setDate(now.getDate() + ((6 - now.getDay() + 7) % 7 || 7));
+        nextSaturday.setHours(9, 0, 0, 0);
+        const weekdayEvening = new Date(now);
+        weekdayEvening.setDate(now.getDate() + ((2 - now.getDay() + 7) % 7 || 7));
+        weekdayEvening.setHours(18, 30, 0, 0);
+        const samples = [
+          { name: 'Power BI 入門工作坊（模擬）', organizer: '示意機構 A', category: '數據分析與商業智慧', tags: ['Power BI', '資料視覺化'], description: '純示意課程，用於測試搜尋、收藏和篩選操作；沒有實際招生資訊。', mode: 'onsite', location: { city: '臺中市', address: '模擬地點，非實際地址' }, sessions: [{ start: nextSaturday.toISOString(), end: new Date(nextSaturday.getTime() + 3 * 3600000).toISOString(), attendance: 'onsite_required', city: '臺中市', timeZone: 'Asia/Taipei' }], feeType: 'free', actualFee: 0, eligibility: { match: 'unknown' }, level: 'beginner' },
+          { name: '生成式 AI 與日常工作流程（模擬）', organizer: '示意機構 B', category: 'AI 人工智慧與生成式 AI', tags: ['生成式 AI', '自動化'], description: '用於展示線上直播篩選。此資料並非真實課程。', mode: 'live', sessions: [{ start: weekdayEvening.toISOString(), end: new Date(weekdayEvening.getTime() + 2 * 3600000).toISOString(), attendance: 'online', timeZone: 'Asia/Taipei' }], feeType: 'government_subsidized', actualFee: null, eligibility: { match: 'unknown' }, level: 'basic' },
+          { name: '職場資料整理與試算表（模擬）', organizer: '示意機構 C', category: '數位辦公與自動化', tags: ['試算表', '資料整理'], description: '用於展示課程卡片與清單模式。沒有可用的官方報名網址。', mode: 'recorded', feeType: 'unknown', eligibility: { match: 'unknown' }, level: 'beginner' }
+        ];
+        state.courses = samples.map(sample => normalizeCourse({
+          ...sample, id: `demo-${slug(sample.name)}`, sourceId: 'demo', reviewStatus: 'pending',
+          reviewReason: '虛構示意資料，並非真實課程；不能用於報名。',
+          createdAt: now.toISOString(), updatedAt: now.toISOString(), isDemo: true
+        }));
+      }
+
+      function bindEvents() {
+        document.addEventListener('click', event => {
+          const target = event.target.closest('[data-action]');
+          const viewButton = event.target.closest('[data-view]');
+          if (viewButton) {
+            state.view = viewButton.dataset.view;
+            $$('[data-view]').forEach(button => button.setAttribute('aria-pressed', String(button === viewButton)));
+            renderCourses();
+            return;
+          }
+          if (!target) return;
+          const action = target.dataset.action, id = target.dataset.id;
+          if (action === 'toggle-nav') {
+            const nav = $('#primary-navigation'), expanded = target.getAttribute('aria-expanded') === 'true';
+            target.setAttribute('aria-expanded', String(!expanded)); nav.classList.toggle('is-open', !expanded);
+          } else if (action === 'explore-all') explore('all');
+          else if (action === 'explore-supported') explore('supported');
+          else if (action === 'clear-filters') clearFilters();
+          else if (action === 'category-filter') {
+            $('#filter-category').value = target.dataset.category;
+            updateFilters();
+            $('#projects').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+          } else if (action === 'favorite') toggleFavorite(id);
+          else if (action === 'toggle-hidden') toggleHidden(id);
+          else if (action === 'reminder-read') markReminderRead(target.dataset.key);
+          else if (action === 'details') {
+            const course = state.courses.find(item => item.id === id);
+            if (course) { $('#detail-content').innerHTML = courseDetail(course); showDialog($('#detail-dialog')); }
+          } else if (action === 'close-dialog') closeDialog(target);
+          else if (action === 'compare') showCompare();
+          else if (action === 'clear-compare') { state.compareIds = []; renderCourses(); }
+          else if (action === 'calendar-prev' || action === 'calendar-next') {
+            state.calendarDate.setMonth(state.calendarDate.getMonth() + (action === 'calendar-prev' ? -1 : 1));
+            renderCourses();
+          } else if (action === 'add-course') {
+            closeDialog(target);
+            makeCourseForm(); showDialog($('#course-dialog'));
+          } else if (action === 'manage') { renderManagement(); showDialog($('#manage-dialog')); }
+          else if (action === 'edit-course') {
+            const course = state.courses.find(item => item.id === id);
+            if (course) { closeDialog(target); makeCourseForm(course); showDialog($('#course-dialog')); }
+          } else if (action === 'delete-course') softDeleteCourse(id);
+          else if (action === 'review-course') reviewCourse(id);
+          else if (action === 'clear-demo') clearDemo();
+          else if (action === 'open-feedback') openFeedback(target.dataset.feedback);
+          else if (action === 'backup') exportBackup();
+          else if (action === 'export-csv') exportCsv();
+          else if (action === 'share') shareCourse(id);
+          else if (action === 'ics') exportIcs(id);
+        });
+
+        document.addEventListener('change', event => {
+          const target = event.target;
+          if (target.matches('[data-action="compare-toggle"]')) toggleCompare(target.dataset.id, target.checked);
+          else if (target.matches('[data-action="progress"]')) setProgress(target.dataset.id, target.value);
+          else if (target.matches('[data-view]')) {
+            state.view = target.dataset.view;
+            $$('[data-view]').forEach(button => button.setAttribute('aria-pressed', String(button === target)));
+            renderCourses();
+          } else if (target.id === 'sort-courses') { state.sort = target.value; renderCourses(); }
+          else if (target.id === 'show-archived' || target.id === 'show-hidden') renderCourses();
+          else if (target.id === 'notification-setting') {
+            state.settings.notificationEnabled = target.checked;
+            persistState().then(renderPersonal).catch(handlePersistenceFailure);
+          } else if (target.id === 'weekday-start') {
+            state.settings.weekdayStart = target.value;
+            persistState().then(renderPersonal).catch(handlePersistenceFailure);
+          } else if (target.id === 'import-file') handleImportFile(target.files[0]);
+        });
+
+        document.addEventListener('input', event => {
+          const target = event.target;
+          if (target.id === 'hero-search') {
+            window.clearTimeout(searchTimer);
+            searchTimer = window.setTimeout(renderCourses, 200);
+          } else if (target.closest('.filter-list')) updateFilters();
+        });
+
+        $('#course-form').addEventListener('submit', saveCourseFromForm);
+        $('#feedback-form').addEventListener('submit', saveFeedback);
+        $('#confirm-import').addEventListener('click', confirmImport);
+        document.querySelectorAll('dialog').forEach(dialog => dialog.addEventListener('click', event => {
+          if (event.target === dialog) dialog.close();
+        }));
+        $('#primary-navigation').addEventListener('click', event => {
+          if (event.target.closest('a')) {
+            $('#primary-navigation').classList.remove('is-open');
+            $('.nav-toggle').setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      async function initApp() {
+        bindEvents();
+        try {
+          db = await openDatabase();
+          const saved = await readPersistedState();
+          if (saved && typeof saved === 'object') {
+            state.courses = Array.isArray(saved.courses) ? saved.courses.map(course => normalizeCourse(course)) : [];
+            state.userStates = saved.userStates && typeof saved.userStates === 'object' ? saved.userStates : {};
+            state.feedback = Array.isArray(saved.feedback) ? saved.feedback : [];
+            state.reminders = Array.isArray(saved.reminders) ? saved.reminders : [];
+            state.sources = Array.isArray(saved.sources) ? saved.sources : [];
+            if (Array.isArray(saved.categories) && saved.categories.length) state.categories = saved.categories;
+            if (saved.settings && typeof saved.settings === 'object') state.settings = { ...state.settings, ...saved.settings };
+          }
+          seedDemoCourses();
+          if (!saved) await persistState();
+          state.persistence = 'ready';
+          $('#storage-status').textContent = location.protocol === 'file:' ? '本機 IndexedDB · file:// 相容性依瀏覽器而異' : '本機 IndexedDB · 離線模式';
+          $('#storage-status').classList.add('pill-mint');
+        } catch (error) {
+          state.persistence = 'unavailable';
+          seedDemoCourses();
+          $('#storage-status').textContent = '本機儲存無法使用';
+          $('#storage-status').classList.add('pill-pink');
+          showToast(`無法開啟本機資料庫：${error.message}。資料僅存在此分頁記憶體，離開頁面將遺失；請使用支援 IndexedDB 的瀏覽器或本機 HTTP(S) 網站。`, true);
+        }
+        renderAll();
+      }
+
+      initApp();
+    })();
+    /* JS:INIT-END */
+  </script>
+</body>
+</html>
